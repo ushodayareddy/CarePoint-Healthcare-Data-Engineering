@@ -1,0 +1,15 @@
+pandas>=2.2,<3
+numpy>=1.26,<3
+Faker
+mysql-connector-python
+SQLAlchemy>=2.0,<3
+python-dotenv
+PyYAML
+streamlit
+plotly
+openpyxl
+pytest
+pytest-cov
+matplotlib
+seaborn
+graphviz

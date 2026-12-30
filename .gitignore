@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CarePoint local environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local database credentials
+config/credentials.json
+config/local.yaml
+
+# Runtime logs
+logs/*.log
+
+# Allow evidence logs
+!Evidence/**/*.log
