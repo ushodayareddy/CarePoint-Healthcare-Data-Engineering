@@ -1,0 +1,14 @@
+DEMO | Synthetic CSV files in a temporary directory
+department_master.csv            -> department                 2
+patient_master.csv               -> patient                    2
+doctor_master.csv                -> doctor                     1
+patient_cross_reference.csv      -> patient_cross_reference    1
+appointments.csv                 -> appointment                1
+visits.csv                       -> visit                      1
+lab_orders.csv                   -> lab_order                  1
+prescriptions.csv                -> prescription               1
+pharmacy_dispensing.csv          -> pharmacy_dispensing        1
+admissions_discharge.csv         -> admission                  1
+bills.csv                        -> bill                       1
+payments.csv                     -> payment                    1
+PASS | 12 mapped tables | 14 rows | No database writes
