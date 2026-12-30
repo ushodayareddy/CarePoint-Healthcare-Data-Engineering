@@ -1,0 +1,12 @@
+{
+  "doctor":[{"doctor_id":"DR1","department_id":"D01","doctor_name_token":"T-D1","specialization":"Cardiology","active_flag":1}],
+  "patient_cross_reference":[{"source_patient_id":"A1","canonical_patient_id":"C1","match_method":"FIXTURE_MAP","resolution_status":"MATCHED"}],
+  "appointment":[{"appointment_id":"AP1","source_patient_id":"A1","department_id":"D01","doctor_id":"DR1","appointment_datetime":"2026-01-02 10:00:00","status":"COMPLETED"}],
+  "visit":[{"visit_id":"V1","appointment_id":"AP1","source_patient_id":"A1","department_id":"D01","checkin_time":"2026-01-02 09:55:00","consultation_start":"2026-01-02 10:02:00","consultation_end":"2026-01-02 10:20:00","visit_status":"COMPLETED"}],
+  "lab_order":[{"lab_order_id":"L1","visit_id":"V1","test_code":"TEST01","ordered_at":"2026-01-02 10:10:00","lab_status":"ORDERED"}],
+  "prescription":[{"prescription_id":"RX1","visit_id":"V1","medicine_code":"MED01","prescribed_quantity":2,"prescribed_at":"2026-01-02 10:15:00","prescription_status":"ISSUED"}],
+  "pharmacy_dispensing":[{"dispense_id":"DS1","prescription_id":"RX1","medicine_code":"MED01","dispensed_quantity":2,"dispensed_at":"2026-01-02 10:25:00","dispense_status":"DISPENSED"}],
+  "admission":[{"admission_id":"AD1","source_patient_id":"A1","visit_id":"V1","ward_id":"W1","admitted_at":"2026-01-02 11:00:00","discharge_status":"ADMITTED"}],
+  "bill":[{"bill_id":"B1","visit_id":"V1","bill_date":"2026-01-02","consultation_charge":500,"lab_charge":200,"pharmacy_charge":100,"discount":50,"net_amount":750,"bill_status":"PAID"}],
+  "payment":[{"payment_id":"P1","bill_id":"B1","payment_datetime":"2026-01-02 10:35:00","amount":750,"payment_mode":"UPI","payment_status":"SUCCESS","transaction_reference":"DEMO-T1"}]
+}

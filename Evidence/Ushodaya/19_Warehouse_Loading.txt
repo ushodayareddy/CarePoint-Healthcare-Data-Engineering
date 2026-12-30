@@ -1,0 +1,18 @@
+CarePoint | Step 19 | Synthetic records, temporary tables only
+batch_001 FULL department read 2 {'inserted': 2, 'updated': 0, 'skipped': 0, 'rejected': 0}
+batch_001 FULL patient read 2 {'inserted': 2, 'updated': 0, 'skipped': 0, 'rejected': 0}
+PASS | Existing loaders seeded two patients and two departments
+PASS | Missing bill rejected, all preceding related writes rolled back
+PASS | doctor                     1 row
+PASS | patient_cross_reference    1 row
+PASS | appointment                1 row
+PASS | visit                      1 row
+PASS | lab_order                  1 row
+PASS | prescription               1 row
+PASS | pharmacy_dispensing        1 row
+PASS | admission                  1 row
+PASS | bill                       1 row
+PASS | payment                    1 row
+PASS | Replay skipped 10 rows and preserved all values
+PASS | Net bill 750.00 | Successful payments 750.00 | Difference 0.00
+STEP 19 PASSED | 12 business tables | 14 rows | Temporary data only
