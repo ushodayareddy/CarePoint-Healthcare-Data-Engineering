@@ -1,14 +1,8 @@
-============================================================
 CAREPOINT HEALTHCARE DATA ENGINEERING
 MISSION C - ER DIAGRAM GENERATION
-============================================================
 Total Tables          : 18
 Foreign Keys          : 15
 Column Relationships  : 16
-PNG Export            : SUCCESS
-PDF Export            : SUCCESS
-Output: docs/ER_Diagram.png
-Output: docs/ER_Diagram.pdf
-============================================================
+PNG Export            : SUCCESS  docs/ER_Diagram.png
+PDF Export            : SUCCESS  docs/ER_Diagram.pdf
 ER DIAGRAM GENERATED SUCCESSFULLY
-============================================================
