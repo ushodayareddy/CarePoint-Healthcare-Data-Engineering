@@ -1,0 +1,7 @@
+{
+  "demo_root": "tests/fixtures/mission_d",
+  "source_root": "data/clean",
+  "max_rejected": 0,
+  "batches": {"batch_001":"FULL","batch_002":"INCREMENTAL"},
+  "sources": {"department_master.csv":"department","patient_master.csv":"patient"}
+}
