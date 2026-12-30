@@ -1,0 +1,74 @@
+=================================================================
+CAREPOINT HEALTHCARE DATA ENGINEERING
+FAILURE RECOVERY AND RESTART SIMULATION
+=================================================================
+Execution Mode: TEMPORARY TABLES
+Recovery ID: f0fb4cba523144ed80a041bba579be85
+-----------------------------------------------------------------
+01. INITIAL FULL LOAD
+-----------------------------------------------------------------
+batch_001 FULL department read 2 {'inserted': 2, 'updated': 0, 'skipped': 0, 'rejected': 0}
+Initial Records: 2
+Initial Watermark: 1
+Initial Load: PASS
+-----------------------------------------------------------------
+02. CONTROLLED FAILURE INJECTION
+-----------------------------------------------------------------
+Expected Failure: Simulated interruption during incremental load
+Records Processed Before Failure: 2
+Failure Injection: PASS
+-----------------------------------------------------------------
+03. AUTOMATIC ROLLBACK VALIDATION
+-----------------------------------------------------------------
+Transaction Rollback: PASS
+Previous Records Preserved: PASS
+Watermark Protection: PASS
+Failure Logging: PASS
+Records After Failure: 2
+-----------------------------------------------------------------
+04. RECOVERY LOG INITIALIZATION
+-----------------------------------------------------------------
+Incident ID: INC-001
+Recovery Status: IN_PROGRESS
+-----------------------------------------------------------------
+05. FAILED BATCH RESTART
+-----------------------------------------------------------------
+batch_002 INCREMENTAL department read 2 {'inserted': 1, 'updated': 1, 'skipped': 0, 'rejected': 0}
+Inserted Records: 1
+Updated Records: 1
+Final Records: 3
+Updated Watermark: 2
+Batch Restart: PASS
+-----------------------------------------------------------------
+06. IDEMPOTENT REPLAY VALIDATION
+-----------------------------------------------------------------
+batch_002 INCREMENTAL department read 2 {'inserted': 0, 'updated': 0, 'skipped': 2, 'rejected': 0}
+Duplicate Records: 0
+Skipped Records: 2
+Idempotent Replay: PASS
+-----------------------------------------------------------------
+07. FINAL RECONCILIATION
+-----------------------------------------------------------------
+=================================================================
+FINAL FAILURE RECOVERY SUMMARY
+=================================================================
+Initial Full Load         : PASS
+Controlled Failure        : PASS
+Automatic Rollback        : PASS
+Previous Data Protection  : PASS
+Watermark Protection      : PASS
+Failure Logging           : PASS
+Recovery Logging          : PASS
+Batch Restart             : PASS
+Duplicate Prevention      : PASS
+Final Reconciliation      : PASS
+-----------------------------------------------------------------
+Successful Runs           : 3
+Expected Failed Runs      : 1
+Records Before Recovery   : 2
+Records After Recovery    : 3
+Duplicate Records         : 0
+Recovery Status           : SUCCESS
+=================================================================
+FAILURE RECOVERY SIMULATION COMPLETED SUCCESSFULLY
+=================================================================
