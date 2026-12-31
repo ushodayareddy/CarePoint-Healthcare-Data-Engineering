@@ -1,0 +1,2 @@
+doctor_id,department_id,doctor_name_token,specialization,active_flag
+DR0901,D09,DOCTOR_TOKEN_0901,Rehabilitation,1
