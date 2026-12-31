@@ -118,7 +118,7 @@ def write_batches(root, dirty=True):
     for batch in BATCHES:
         for t in RAW:
             path=root/batch/(t+'.csv')
-            write_rows(path,FIELDS[t],data[batch][t])
+            write_rows(path,FIELDS[t],data[batch][t],spreadsheet_safe=False) # preserve deliberately dirty synthetic source bytes
             manifest.append({'batch':batch,'file':path.name,'rows':len(data[batch][t]),'sha256':file_sha(path)})
     return manifest,changes
 

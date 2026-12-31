@@ -31,6 +31,7 @@ def normalize(t,raw):
     reject(any(not r[c] for c in r if c not in OPTIONAL_BY_TABLE.get(t,set())), 'MISSING_REQUIRED_FIELD')
     for c,v in list(r.items()):
         if not v: continue
+        reject(c not in DATES|TIMES|MONEY|QTY and formula_prefix(v),'UNSAFE_SPREADSHEET_TEXT')
         try:
             if c in DATES:r[c]=date_value(v,True)
             elif c in TIMES:r[c]=date_value(v)
@@ -66,9 +67,11 @@ def normalize(t,raw):
         reject(bool(b and b<a or c and (not b or c<b)),'INVALID_LAB_CHRONOLOGY')
         reject(r['lab_status']=='RESULT_READY' and not c,'RESULT_WITHOUT_TIMESTAMP')
         reject(r['lab_status']=='COLLECTED' and not b,'COLLECTION_WITHOUT_TIMESTAMP')
+        reject(r['lab_status']=='COLLECTED' and bool(c) or r['lab_status']=='ORDERED' and bool(b or c) or r['lab_status']=='CANCELLED' and bool(c),'LAB_STATUS_TIMESTAMP_CONFLICT')
     if t=='admissions_discharge':
         reject(bool(r['discharged_at'] and r['discharged_at']<r['admitted_at']),'INVALID_ADMISSION_CHRONOLOGY')
         reject(r['discharge_status']=='DISCHARGED' and not r['discharged_at'],'MISSING_DISCHARGE_TIME')
+        reject(r['discharge_status']=='ADMITTED' and bool(r['discharged_at']),'ADMISSION_STATUS_TIMESTAMP_CONFLICT')
     if t=='prescriptions':
         reject(Decimal(r['prescribed_quantity'])<=0,'NONPOSITIVE_PRESCRIBED_QUANTITY')
     if t=='bills':
@@ -95,30 +98,39 @@ class State:
     raw:dict=field(default_factory=lambda:{t:{} for t in RAW})
     fingerprints:dict=field(default_factory=dict)
     history:dict=field(default_factory=dict)
+    patient_events:dict=field(default_factory=dict)
+    invalid_patient_keys:set=field(default_factory=set)
     partial_identity:dict=field(default_factory=dict)
     transactions:dict=field(default_factory=dict)
 
-def parent(state,t,col,r):
+def parent(state,t,col,r,*,check_batch=True):
     value=r[col]
     if not value:return None
     system=None if t in GLOBAL else r['source_system']
+    if t=='patient_cross_reference' and check_batch:
+        reject((system,value) in state.invalid_patient_keys,'PATIENT_IDENTITY_CONFLICT_IN_BATCH',True)
     p=state.tables[t].get((system,value))
     reject(p is None,'MISSING_PARENT_'+t.upper(),t=='patient_cross_reference')
     return p
 
-def references(state,t,r):
+def references(state,t,r,*,check_batch=True):
     for target,col in RELATIONS.get(t,[]):
-        p=parent(state,target,col,r)
+        p=parent(state,target,col,r,check_batch=check_batch)
         if p is None:continue
         if target in ('doctor_master','department_master'):
             reject(p['active_flag']!='1','INACTIVE_'+target.upper())
         if target=='doctor_master':reject(p['department_id']!=r['department_id'],'DOCTOR_DEPARTMENT_MISMATCH')
         if target in ('appointments','visits'):
+            # Validate the parent patient even for laboratory/billing rows without their own patient ID.
+            parent(state,'patient_cross_reference','source_patient_id',p,check_batch=check_batch)
             if 'patient_id' in r:
-                child=state.tables['patient_cross_reference'][(r['source_system'],r['patient_id'])]
-                pp=state.tables['patient_cross_reference'][(p['source_system'],p['source_patient_id'])]
+                child=parent(state,'patient_cross_reference','patient_id',r,check_batch=check_batch)
+                pp=parent(state,'patient_cross_reference','source_patient_id',p,check_batch=check_batch)
                 reject(child['canonical_patient_id']!=pp['canonical_patient_id'],'PATIENT_REFERENCE_MISMATCH')
             if 'department_id' in r and 'department_id' in p:reject(r['department_id']!=p['department_id'],'DEPARTMENT_REFERENCE_MISMATCH')
+        if target in ('prescriptions','bills') and check_batch:
+            visit=parent(state,'visits','visit_id',p)
+            parent(state,'patient_cross_reference','source_patient_id',visit)
         if target=='prescriptions':
             reject(p['medicine_code']!=r['medicine_code'],'PRESCRIPTION_MEDICINE_MISMATCH')
             reject(r['dispensed_at']<p['prescribed_at'],'DISPENSE_BEFORE_PRESCRIPTION')
@@ -138,17 +150,27 @@ def apply_patient(state,r,delta):
     old=state.tables['patient_master'].get((None,cid))
     if old:
         reject(old['gender_code'] and r['gender_code'] and old['gender_code']!=r['gender_code'],'CONFLICTING_IDENTITY_ATTRIBUTES',True)
-    fresh=clear_patient(r,cid)
-    if old:
-        # Earliest registration is stable. Missing optional attributes cannot erase trusted attributes.
-        fresh['registration_date']=min(old['registration_date'],fresh['registration_date'])
-        for c in ATTRS:
-            if not fresh[c]:fresh[c]=old[c]
-        if fresh['updated_at']<old['updated_at']:
-            fresh=old.copy()
-        elif fresh['updated_at']==old['updated_at']:
-            # Same timestamp may fill blanks only; conflicting nonblank values need review.
-            reject(any(old[c] and fresh[c] and old[c]!=fresh[c] for c in ('city','gender_code')),'SAME_TIMESTAMP_ATTRIBUTE_CONFLICT',True)
+    # Retain each effective-time observation and rebuild intervals chronologically.
+    # Validate/merge equal-time observations before changing state.
+    ts=r['updated_at']; events=dict(state.patient_events.get(cid,{}))
+    incoming={c:r[c] for c in ATTRS}
+    prior=events.get(ts)
+    if prior:
+        reject(any(prior[c] and incoming[c] and prior[c]!=incoming[c] for c in ('city','gender_code')),
+               'SAME_TIMESTAMP_ATTRIBUTE_CONFLICT',True)
+        incoming={c:incoming[c] or prior[c] for c in ATTRS}
+        incoming['registration_date']=min(prior['registration_date'],incoming['registration_date'])
+    events[ts]=incoming
+    earliest=min(e['registration_date'] for e in events.values())
+    versions=[]; carried={}
+    for effective, attrs in sorted(events.items()):
+        carried={c:attrs[c] or carried.get(c,'') for c in ATTRS}
+        carried['registration_date']=earliest
+        if not versions or any(versions[-1][c]!=carried[c] for c in ATTRS):
+            if versions:
+                versions[-1]['effective_to']=effective; versions[-1]['current_flag']='0'
+            versions.append(dict(canonical_patient_id=cid,**carried,effective_from=effective,effective_to='',current_flag='1'))
+    fresh=dict(canonical_patient_id=cid,**carried,updated_at=max(events),resolution_status='MATCHED')
     state.fingerprints[k]=fp
     for x in partial:state.partial_identity[x]=fp
     if k not in state.tables['patient_cross_reference']:
@@ -156,23 +178,15 @@ def apply_patient(state,r,delta):
                match_method='EXACT_NAME_TOKEN_DOB_PHONE_TOKEN',confidence_score='100.00',resolution_status='MATCHED',
                resolution_reason='Exact synthetic token and DOB match; source namespace retained')
         state.tables['patient_cross_reference'][k]=x;delta['patient_cross_reference'][k]=x
+    state.patient_events[cid]=events;state.history[cid]=versions
     if fresh!=old:
         state.tables['patient_master'][(None,cid)]=fresh
         delta['patient_master'][(None,cid)]=fresh
-        versions=state.history.setdefault(cid,[])
-        if not versions or any(versions[-1][c]!=fresh[c] for c in ATTRS):
-            if versions and versions[-1]['effective_from']==fresh['updated_at']:
-                # Enrich a same-timestamp version instead of creating a zero-length interval.
-                versions[-1].update({c:fresh[c] for c in ATTRS})
-            else:
-                if versions:
-                    versions[-1]['effective_to']=fresh['updated_at']; versions[-1]['current_flag']='0'
-                versions.append(dict(canonical_patient_id=cid,**{c:fresh[c] for c in ATTRS},
-                     effective_from=fresh['updated_at'],effective_to='',current_flag='1'))
     return cid
 
 def batch_process(folder,batch,state):
     delta={t:{} for t in CLEAN}
+    state.invalid_patient_keys.clear()
     audits=[]; quarantines=[]; score=[]; changes=[]
     def record(t,line,raw,disposition,reason='',severity='',canonical='',corrected=False,late=False):
         entry=dict(batch_id=batch,source_name=t+'.csv',source_row=line,source_system=raw.get('source_system','CAREPOINT'),
@@ -180,7 +194,8 @@ def batch_process(folder,batch,state):
             canonical_patient_id=canonical,corrected=int(corrected),late_arriving=int(late),original_sha256=value_sha(raw))
         audits.append(entry)
         if disposition!='ACCEPTED':
-            quarantines.append(dict(**entry,original_record=json.dumps(raw,separators=(',',':'),sort_keys=True),
+            # Persist reason, row location and digest, not the original patient payload.
+            quarantines.append(dict(**entry,
                 resolution_status='UNRESOLVED' if disposition=='UNRESOLVED' else 'REJECTED'))
     for t in ORDER:
         start=len(audits)
@@ -189,20 +204,23 @@ def batch_process(folder,batch,state):
             try:
                 r=normalize(t,raw);groups[key(t,r)].append((line,raw,r))
             except RuleError as e:
+                if t=='patient_master':state.invalid_patient_keys.add((raw['source_system'].strip().upper(),raw['patient_id'].strip().upper()))
                 record(t,line,raw,'UNRESOLVED' if e.unresolved else 'REJECTED',e.code,'CRITICAL')
         for k,items in groups.items():
             signatures={value_sha(r) for _,_,r in items}
             if len(signatures)>1:
+                if t=='patient_master':state.invalid_patient_keys.add(k)
                 for line,raw,r in items:record(t,line,raw,'UNRESOLVED' if t=='patient_master' else 'REJECTED','SOURCE_IDENTITY_COLLISION' if t=='patient_master' else 'CONFLICTING_BUSINESS_KEY','CRITICAL')
                 continue
             line,original,r=items[0]
             for dl,dr,_ in items[1:]:
                 record(t,dl,dr,'DUPLICATE','DUPLICATE_TRANSACTION_KEY' if t=='payments' else 'EXACT_DUPLICATE','CRITICAL' if t=='payments' else 'WARNING')
             try:
+                if t=='patient_master':reject(k in state.invalid_patient_keys,'PATIENT_IDENTITY_CONFLICT_IN_BATCH',True)
                 previous=state.raw[t].get(k)
                 if previous==r:
                     record(t,line,original,'DUPLICATE','EXACT_BATCH_REPLAY','WARNING');continue
-                if previous and 'updated_at' in r:
+                if previous and 'updated_at' in r and t!='patient_master':
                     reject(r['updated_at']<=previous['updated_at'],'STALE_OR_CONFLICTING_UPDATE')
                 if t=='payments':
                     tx=(r['source_system'],r['transaction_reference'])
@@ -227,12 +245,14 @@ def batch_process(folder,batch,state):
                     if t=='pharmacy_dispensing':
                         pr=parent(state,'prescriptions','prescription_id',r)
                         if Decimal(r['dispensed_quantity'])!=Decimal(pr['prescribed_quantity']):warn.append('DISPENSING_VARIANCE')
-                state.raw[t][k]=r
+                if t!='patient_master' or previous is None or r['updated_at']>=previous['updated_at']:
+                    state.raw[t][k]=r
                 corrected=r!=original
                 if corrected:
                     changes.append(dict(batch_id=batch,source_name=t+'.csv',source_row=line,source_record_id=r[KEY[t]],changed_fields='|'.join(c for c in r if r[c]!=original[c]),original_sha256=value_sha(original),clean_sha256=value_sha(r)))
                 record(t,line,original,'ACCEPTED','|'.join(warn) or ('STANDARDISED' if corrected else 'VALID'),'WARNING' if warn else '',cid,corrected,late)
             except RuleError as e:
+                if t=='patient_master':state.invalid_patient_keys.add(k)
                 record(t,line,original,'UNRESOLVED' if e.unresolved else 'REJECTED',e.code,'CRITICAL')
         records=audits[start:]; counts=Counter(r['disposition'] for r in records)
         critical=sum(r['severity']=='CRITICAL' for r in records); warning=sum(r['severity']=='WARNING' for r in records)
@@ -254,7 +274,7 @@ def validate_snapshot(state):
             if t=='patient_master':continue
             pretend=dict(r)
             if 'source_patient_id' in pretend:pretend['patient_id']=pretend['source_patient_id']
-            references(state,t,pretend)
+            references(state,t,pretend,check_batch=False)
     reject(len(state.transactions)!=len(state.tables['payments']),'DUPLICATE_TRANSACTION_REFERENCE')
     for cid,versions in state.history.items():
         reject(sum(v['current_flag']=='1' for v in versions)!=1,'INVALID_SCD_CURRENT_FLAG')

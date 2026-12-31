@@ -20,7 +20,7 @@ Implemented a modular deterministic Python/Pandas solution for data generation, 
 | Late lab result updates | 3 |
 | Successful payment amount before / after replay (synthetic units) | 5,605,420.00 / 5,605,420.00 |
 | New rows on keyed replay | 0 |
-| Independent automated tests | 31 passed |
+| Independent automated tests | 42 passed (including 11 review regressions) |
 | Team source-map full snapshot validations | 2 passed |
 
 ## Assigned incident cards
@@ -31,6 +31,9 @@ Implemented a modular deterministic Python/Pandas solution for data generation, 
 ## Governance, integration and learning
 I used repeatable generation, strict file and column contracts, source namespace keys, explicit status normalization, exact decimal arithmetic, critical/warning-level controls and source run evidence. I learned how to prevent unsafe identity merging, separate data defects from legitimate reconciliation exceptions, preserve history with SCD Type 2 and support safe incremental handoff.
 
-The evidence is a local file-level run and reference source-map preflight, not a persistent MySQL or Streamlit test. Usha owns warehouse loading, incremental ETL/CDC and integration; Shreya owns SQL reconciliation, analytics and dashboard. The clean inputs are ready for integration, with publication pending financial reconciliation sign-off. No team files were overwritten. The reference related-table loader needs update-aware handling of changed lab/bill rows or a fresh full load from the combined snapshot.
+The evidence is a local file-level run and reference source-map preflight, not a persistent MySQL or Streamlit test. Usha owns warehouse loading, incremental ETL/CDC and integration; Shreya owns SQL reconciliation, analytics and dashboard. The clean inputs are ready for integration, with publication pending financial reconciliation sign-off. No team files were overwritten. The unchanged reference related loader rejects changed existing lab/bill keys. The required current integration path is a fresh empty warehouse full-load from the final combined snapshot. The batch 002 delta is a file-level simulation, not proof of MySQL incremental success. Any future related-table incremental loading requires separately tested update-aware handling by the warehouse owner.
 
 See the source contracts, code, `Evidence/Jyothsna/` logs and `outputs/Jyothsna/` reports. Personal Windows screenshots and GitHub commits are collected by the contributor after executing this overlay.
+
+## PR #2 review remediation
+Addressed source safety, metadata-only quarantine, spreadsheet-safe exports, cross-batch identity conflicts, patient/visit consistency, chronological SCD history, status/date logic, atomic writes, locked staging and recovery. Source-level regression evidence is in the review logs. The existing clean CSV contents and finance totals were unchanged. Automated review approval and live team integration are not claimed.

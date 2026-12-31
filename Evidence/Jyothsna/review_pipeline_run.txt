@@ -1,0 +1,17 @@
+CAREPOINT | Missions A, B & F | synthetic sources | local validation
+
+INITIAL SOURCE DELIVERY (dirty by design)
+batch_001 {'total_records': 51390, 'accepted_records': 51351, 'rejected_records': 28, 'duplicate_records': 2, 'unresolved_records': 9, 'late_arriving_records': 0, 'critical_errors': 38} | BLOCKED
+batch_002 {'total_records': 2380, 'accepted_records': 2379, 'rejected_records': 0, 'duplicate_records': 1, 'unresolved_records': 0, 'late_arriving_records': 3, 'critical_errors': 0} | PENDING
+
+CORRECTED SYNTHETIC SOURCE REISSUE
+batch_001 {'total_records': 51371, 'accepted_records': 51371, 'rejected_records': 0, 'duplicate_records': 0, 'unresolved_records': 0, 'late_arriving_records': 0, 'critical_errors': 0} | PENDING
+batch_002 {'total_records': 2379, 'accepted_records': 2379, 'rejected_records': 0, 'duplicate_records': 0, 'unresolved_records': 0, 'late_arriving_records': 3, 'critical_errors': 0} | PENDING
+
+Final clean snapshot: {'department_master': 9, 'doctor_master': 41, 'patient_master': 5400, 'patient_cross_reference': 5501, 'appointments': 8900, 'visits': 6800, 'lab_orders': 5100, 'prescriptions': 6800, 'pharmacy_dispensing': 6580, 'admissions_discharge': 851, 'bills': 6635, 'payments': 6488}
+Patient SCD Type 2: 5440 versions; 40 changed patients
+PASS | source-namespace patient collision separated and same-person alias matched
+PASS | invalid consultation/admission chronology quarantined and corrected source reissue checked
+PASS | keyed batch replay: 0 new writes; stable successful payment total 5605420.00
+SOURCE DELIVERY READY | corrected input passed critical rules; team reconciliation PENDING
+Evidence: Evidence/Jyothsna | Detailed outputs: outputs/Jyothsna

@@ -10,7 +10,7 @@ python -m src.quality.jyothsna_pipeline
 python -m unittest discover -s tests -p "test_jyothsna_quality.py" -v
 ```
 
-No additional dependencies beyond the shared requirements (Pandas + Python standard library). The runner generates deterministic inputs if absent, verifies existing raw bytes instead of overwriting them, profiles and validates two batches, blocks the initial dirty delivery, creates an explicit synthetic source reissue, produces warehouse-shaped candidate files, verifies the identity/chronology incidents and demonstrates a keyed replay. Running again regenerates the same business data and payment totals. For changed external inputs use `--raw-only` to analyse without generating a reissue or replacing warehouse-facing clean files. The fixed demo does not silently replace altered raw sources. Source reissue is a simulation using generator truth, not an approval by a real data steward.
+No additional dependencies beyond the shared requirements (Pandas + Python standard library). The runner generates deterministic inputs if absent, verifies existing raw bytes instead of overwriting them, profiles and validates two batches, blocks the initial dirty delivery, creates an explicit synthetic source reissue, produces warehouse-shaped candidate files, verifies the identity/chronology incidents and demonstrates a keyed replay. Running again regenerates the same business data and payment totals. `--raw-only` profiles ONLY the byte-verified fixed synthetic scenario and does not replace warehouse-facing files. All other feeds, including real healthcare data, are prohibited. The fixed demo rejects altered inputs before processing any rows. Source reissue is a simulation using generator truth, not an approval by a real data steward.
 
 ## Deliverables and folder map
 
@@ -19,9 +19,9 @@ No additional dependencies beyond the shared requirements (Pandas + Python stand
 | `data/raw/batch_001/`, `data/raw/batch_002/` | Original dirty synthetic 11 source CSVs (10 PDF sources plus doctor master) |
 | `data/corrected/Jyothsna/batch_001/`, `batch_002/` | Separate deterministic source-reissue inputs; original raw remains untouched |
 | `data/clean/batch_001/` | Full accepted snapshot, 12 warehouse input CSVs |
-| `data/clean/batch_002/` | Incremental inserts/upserts (including three lab-result updates and one bill correction); 12 CSVs |
+| `data/clean/batch_002/` | Keyed delta for file-level replay / future tested update-aware loaders (three lab-result updates and one bill correction); 12 CSVs |
 | `data/clean/snapshot_after_batch_002/` | Combined complete snapshot for structural checking/full-load integration |
-| `data/quarantine/Jyothsna/initial/` | Original rejected/unresolved/duplicate rows, source row numbers, reason codes, raw JSON and SHA-256 |
+| `data/quarantine/Jyothsna/initial/` | Metadata-only rejected/unresolved/duplicate record locators, source row numbers, reason codes and SHA-256 (no raw payload) |
 | `data/quarantine/Jyothsna/corrected/` | Header-only quarantine after simulated correction (zero rejected rows) |
 | `outputs/Jyothsna/initial/`, `corrected/` | Pandas source/column profiles, rule findings, record accounting, standardisation audit, batch scorecards, SCD history and summaries |
 | `outputs/Jyothsna/first_pass_clean/` | Isolated initial candidate data; DO NOT publish |
@@ -40,9 +40,11 @@ No additional dependencies beyond the shared requirements (Pandas + Python stand
 * Corrected source reissue: 51,371 + 2,379 accepted rows, 0 critical defects. Optional attributes and operational quantity variations remain warnings, and three late lab results remain traceable. Source quality status WARNING; trusted publication **PENDING** downstream financial reconciliation and the team lead's sign-off.
 * Full clean batch 001: 56,571 rows across 12 files; batch 002: 2,579 keyed delta rows; final snapshot: 59,105 rows across 12 files (updates replace earlier versions, not double-counted).
 * SCD Type 2: 5,440 history rows for 5,400 canonical patients, 40 changed patients. Replay: 0 new writes; successful payment total 5,605,420.00 synthetic monetary units unchanged.
-* 31 standalone automated tests; reference team structural preflight passed on batch 001 and the final snapshot. Evidence records the independent execution environment, not fabricated Windows screenshots.
+* 42 standalone automated tests passed in the independent review-fix run (31 original + 11 regression tests); reference team structural preflight passed on batch 001 and the final snapshot. The original Windows evidence records 31 tests; rerun the Windows script to obtain current local evidence.
 
 ## Team handoff
+
+**Required integration mode with the current reference loader:** initialise a new, empty warehouse and full-load the final combined snapshot (`data/clean/snapshot_after_batch_002/`) only, after running the pipeline and checking its delivery manifest. Do NOT load batch 002 as a related-table increment using the current reference loader: it rejects changing existing lab/bill keys. The two committed batches remain useful for file-level demonstrations, not evidence of successful incremental MySQL loading. Coordinate with the team leader before any database changes.
 
 Usha's branch reference: commit `34e551dd624e79dc6f49936c57b7fdb00a69ced4`.
 On that branch or after merging the reference modules, run from the project root:
@@ -52,7 +54,11 @@ python -m src.etl.source_map --snapshot data/clean/batch_001
 python -m src.etl.source_map --snapshot data/clean/snapshot_after_batch_002
 ```
 
-The source mapper is a complete-snapshot validator: do not apply it independently to delta batch 002. Use the clean master files for Mission D's incremental master loader. Related loader `warehouse19.load_related` in the reference accepts inserts/replays but rejects conflicting business keys; the team lead must support update-aware loading of the late lab result and revised bill or load the final combined snapshot to a newly initialized warehouse. Blank optional links need SQL NULL rather than empty strings. Operational `updated_at` is a source timestamp for incremental integration; reference related loader currently ignores it. No SQL schema changes or team ETL files have been made.
+The source mapper is a complete-snapshot validator: do not apply it independently to delta batch 002. The reference related loader `warehouse19.load_related` accepts inserts/replays but rejects changed existing business keys. Any future incremental related-table loading requires independently implemented and tested update-aware behaviour by the warehouse owner. Blank optional links need SQL NULL rather than empty strings. Operational `updated_at` is a source timestamp for incremental integration; reference related loader currently ignores it. No SQL schema changes or team ETL files have been made.
+
+## Review hardening
+
+CSV and JSON writes use temporary sibling files and atomic replacements. A per-project OS lock prevents overlapping pipeline runs. Deliveries are staged; the corrected critical gate, incident checks and replay must pass before clean delivery promotion. The previous complete clean tree is retained on gate failures; an interrupted directory swap is recovered on the next locked run. The generated `DELIVERY_READY.json` in the combined snapshot carries file checksums and the required integration mode; only a complete verified manifest is authoritative. Other report files are individually atomic, not a single cross-folder transaction. Do not run warehouse loading while the source pipeline is active. Formula-leading text is rejected or made inert in CSV reports; quarantine excludes raw payloads. Late patient events are inserted into ordered SCD history without rolling back the current canonical profile. See `docs/Jyothsna_Sourcery_PR2_Review_Fixes.md`.
 
 ## Version control
 

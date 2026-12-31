@@ -6,10 +6,13 @@ from tempfile import TemporaryDirectory
 from copy import deepcopy
 import json
 from collections import Counter
+from types import SimpleNamespace
+from unittest.mock import patch
+import os
 from src.quality.jyothsna_contract import *
 from src.generation.jyothsna_generate import p,generate,write_batches
-from src.cleaning.jyothsna_clean import State,normalize,apply_patient,RuleError,batch_process,validate_snapshot
-from src.quality.jyothsna_pipeline import publication_gate,replay_test,run_source,state_digest
+from src.cleaning.jyothsna_clean import State,normalize,apply_patient,RuleError,batch_process,validate_snapshot,references,clean_row
+from src.quality.jyothsna_pipeline import publication_gate,replay_test,run_source,state_digest,project_lock,publish_clean,recover_clean,assert_synthetic_raw,run_locked
 
 def new_delta():return {t:{} for t in CLEAN}
 def normalized(i=1,**kwargs):return normalize('patient_master',dict(p(i),**kwargs))
@@ -126,4 +129,119 @@ class FullData(unittest.TestCase):
             self.assertEqual(file_sha(path),r['sha256'])
         # The source chronology error remains in original raw, and the reissue differs.
         self.assertNotEqual(file_sha(self.root/'raw/batch_001/visits.csv'),file_sha(self.root/'reissue/batch_001/visits.csv'))
+class ReviewRegression(unittest.TestCase):
+    def test_formula_text_rejected_and_export_safe(self):
+        with self.assertRaisesRegex(RuleError,'UNSAFE_SPREADSHEET_TEXT'):
+            normalized(city='  =1+1')
+        for bad in ('+1+1','@SUM(1,2)','-1+1','\t=1'):
+            with self.subTest(bad=bad),self.assertRaises(RuleError):normalized(city=bad)
+        with TemporaryDirectory() as tmp:
+            file=Path(tmp)/'report.csv'
+            write_rows(file,['text'],[{'text':'=1+1'},{'text':'normal'}])
+            self.assertEqual([row['text'] for _,row in read_rows(file)],["'=1+1",'normal'])
+
+    def test_admission_patient_must_match_visit(self):
+        s=State();d=new_delta();apply_patient(s,normalized(1),d);apply_patient(s,normalized(2),d)
+        s.tables['visits']['CAREPOINT','V1']={'source_system':'CAREPOINT','source_patient_id':'PAT000001','checkin_time':'2026-12-01 00:00:00'}
+        with self.assertRaisesRegex(RuleError,'PATIENT_REFERENCE_MISMATCH'):
+            references(s,'admissions_discharge',{'source_system':'CAREPOINT','patient_id':'PAT000002','visit_id':'V1','admitted_at':'2026-12-01 01:00:00'})
+
+    def test_status_timestamp_bidirectional(self):
+        a=generate()['batch_001']
+        lab=next(r for r in a['lab_orders'] if r['lab_status']=='RESULT_READY')
+        for status in ('ORDERED','COLLECTED','CANCELLED'):
+            with self.subTest(status=status),self.assertRaisesRegex(RuleError,'LAB_STATUS_TIMESTAMP_CONFLICT'):
+                normalize('lab_orders',dict(lab,lab_status=status))
+        stay=next(r for r in a['admissions_discharge'] if r['discharge_status']=='DISCHARGED')
+        with self.assertRaisesRegex(RuleError,'ADMISSION_STATUS_TIMESTAMP_CONFLICT'):
+            normalize('admissions_discharge',dict(stay,discharge_status='ADMITTED'))
+
+    def test_late_scd_history_keeps_newest_current(self):
+        s=State();d=new_delta();cid=apply_patient(s,normalized(1,city='NEW',updated_at='2026-12-30 08:00:00'),d)
+        apply_patient(s,normalized(1,city='OLD',updated_at='2026-11-03 08:00:00'),d)
+        apply_patient(s,normalized(1,source_system='SATELLITE',patient_id='ALIAS',city='MID',updated_at='2026-12-01 08:00:00'),d)
+        self.assertEqual([v['city'] for v in s.history[cid]],['OLD','MID','NEW'])
+        self.assertEqual(s.tables['patient_master'][None,cid]['city'],'NEW')
+        self.assertTrue(validate_snapshot(s))
+        apply_patient(s,normalized(1,source_system='SATELLITE',patient_id='ALIAS',city='MID',updated_at='2026-12-01 08:00:00'),d)
+        self.assertEqual(len(s.history[cid]),3)
+
+    def test_conflict_blocks_dependents_even_with_old_mapping(self):
+        s=State();d=new_delta();apply_patient(s,normalized(1),d)
+        raw=generate()['batch_001']
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for t in RAW:
+                rows=[]
+                if t in GLOBAL:rows=raw[t][:1]
+                if t=='patient_master':rows=[p(2,pid='PAT000001',update=True)]
+                if t=='appointments':rows=[dict(raw[t][0],source_system='CAREPOINT',patient_id='PAT000001')]
+                write_rows(root/(t+'.csv'),FIELDS[t],rows,spreadsheet_safe=False)
+            _,_,q,_,_=batch_process(root,'batch_002',s)
+            self.assertIn('SOURCE_IDENTITY_COLLISION',{r['reason_code'] for r in q})
+            self.assertIn('PATIENT_IDENTITY_CONFLICT_IN_BATCH',{r['reason_code'] for r in q})
+            self.assertFalse(s.tables['appointments'])
+            self.assertTrue(all('original_record' not in r for r in q))
+            self.assertIn(('CAREPOINT','PAT000001'),s.tables['patient_cross_reference'])
+
+    def test_raw_only_rejects_unverified_source(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'batch_001').mkdir()
+            (root/'batch_001/patient_master.csv').write_text('unknown source')
+            with self.assertRaisesRegex(ValueError,'external/real feeds are prohibited'):
+                assert_synthetic_raw(root)
+
+    def test_atomic_csv_preserves_previous_on_failure(self):
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/'out.csv';path.write_bytes(b'old')
+            def broken():
+                yield {'x':'good'}
+                raise OSError('simulated write failure')
+            with self.assertRaises(OSError):write_rows(path,['x'],broken())
+            self.assertEqual(path.read_bytes(),b'old')
+            self.assertEqual(list(path.parent.iterdir()),[path])
+
+    def test_atomic_raw_preserves_previous_on_failure(self):
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/'raw.csv';path.write_bytes(b'old')
+            with patch('src.quality.jyothsna_contract.os.replace',side_effect=OSError('simulated interruption')):
+                with self.assertRaises(OSError):atomic_bytes(path,b'new')
+            self.assertEqual(path.read_bytes(),b'old')
+
+    def test_project_lock_rejects_overlap(self):
+        with TemporaryDirectory() as tmp:
+            with project_lock(Path(tmp)):
+                with self.assertRaisesRegex(RuntimeError,'Another CarePoint'):
+                    with project_lock(Path(tmp)):self.fail('overlap allowed')
+            with project_lock(Path(tmp)):pass
+
+    def test_interrupted_delivery_restores_previous(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp); target=root/'clean';staged=root/'staged';backup=root/'previous'
+            target.mkdir();staged.mkdir();(target/'old.csv').write_text('old');(staged/'new.csv').write_text('new')
+            original_replace=os.replace
+            def fail_new(src,dst):
+                if Path(src)==staged:raise OSError('interrupted')
+                return original_replace(src,dst)
+            with patch('src.quality.jyothsna_pipeline.os.replace',side_effect=fail_new):
+                with self.assertRaises(OSError):publish_clean(staged,target,backup)
+            self.assertEqual((target/'old.csv').read_text(),'old');self.assertFalse((target/'new.csv').exists())
+            os.replace(target,backup);recover_clean(target,backup)
+            self.assertTrue((target/'old.csv').exists())
+            publish_clean(staged,target,backup)
+            self.assertEqual((target/'new.csv').read_text(),'new');self.assertFalse((target/'old.csv').exists())
+
+    def test_failed_corrected_gate_preserves_delivery(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp); target=root/'data/clean';runtime=root/'runtime';runtime.mkdir();target.mkdir(parents=True)
+            (target/'old.csv').write_text('old')
+            incidents=[{'reason_code':c} for c in ('SOURCE_IDENTITY_COLLISION','INVALID_CONSULTATION_CHRONOLOGY','INVALID_ADMISSION_CHRONOLOGY')]
+            def fake(src,clean,out,q):
+                clean.mkdir(parents=True,exist_ok=True);(clean/'new.csv').write_text('blocked')
+                return State(),[{'quality_status':'FAIL'}],incidents,{'publication_gate':{'publication_status':'BLOCKED'}}
+            with patch('src.quality.jyothsna_pipeline.protected_generate',return_value=([],[],[],[])),patch('src.quality.jyothsna_pipeline.run_source',side_effect=fake):
+                with self.assertRaisesRegex(AssertionError,'previous clean delivery retained'):
+                    run_locked(root,SimpleNamespace(raw_only=False),runtime)
+            self.assertEqual((target/'old.csv').read_text(),'old');self.assertFalse((target/'new.csv').exists())
+
 if __name__=='__main__':unittest.main()

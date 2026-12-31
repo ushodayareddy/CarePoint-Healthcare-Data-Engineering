@@ -10,7 +10,7 @@ if errorlevel 1 (
   exit /b 1
 )
 type Evidence\Jyothsna\windows_pipeline_run.txt
-echo Running 31 independent quality tests. Please wait...
+echo Running independent quality and review regression tests. Please wait...
 python -m unittest discover -s tests -p "test_jyothsna_quality.py" -v > Evidence\Jyothsna\windows_automated_tests.txt 2>&1
 if errorlevel 1 (
   type Evidence\Jyothsna\windows_automated_tests.txt

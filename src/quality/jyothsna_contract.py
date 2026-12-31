@@ -3,6 +3,9 @@ from pathlib import Path
 import csv
 import hashlib
 import json
+import os
+from tempfile import NamedTemporaryFile
+from contextlib import contextmanager
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
@@ -61,11 +64,41 @@ def value_sha(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
 def file_sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-def write_rows(path, columns, rows):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open('w',encoding='utf-8',newline='') as f:
+@contextmanager
+def atomic_output(path, binary=False):
+    """Stage on the same filesystem; replace only after a complete, flushed write."""
+    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=None
+    try:
+        options={} if binary else {'encoding':'utf-8','newline':''}
+        with NamedTemporaryFile(mode='wb' if binary else 'w',dir=path.parent,
+                                prefix='.'+path.name+'.',suffix='.tmp',delete=False,**options) as f:
+            tmp=Path(f.name)
+            yield f
+            f.flush(); os.fsync(f.fileno())
+        os.replace(tmp,path)
+    finally:
+        if tmp is not None and tmp.exists():tmp.unlink()
+
+def atomic_bytes(path,data):
+    with atomic_output(path,binary=True) as f:f.write(data)
+
+def formula_prefix(value):
+    # Excel formula prefixes, including after whitespace/control characters.
+    return isinstance(value,str) and (value.startswith(('\t','\r','\n')) or
+           value.lstrip().startswith(('=','+','-','@')))
+
+def spreadsheet_cell(value):
+    return "'"+value if formula_prefix(value) else value
+
+def write_rows(path, columns, rows, *, spreadsheet_safe=True):
+    with atomic_output(path) as f:
         w=csv.DictWriter(f,fieldnames=columns,extrasaction='ignore',lineterminator='\n')
-        w.writeheader(); w.writerows(rows)
+        w.writeheader()
+        if spreadsheet_safe:
+            w.writerows({k:spreadsheet_cell(v) for k,v in row.items()} for row in rows)
+        else:
+            w.writerows(rows)
 def read_rows(path, expected=None):
     with path.open(encoding='utf-8-sig',newline='') as f:
         rd=csv.DictReader(f,strict=True)
