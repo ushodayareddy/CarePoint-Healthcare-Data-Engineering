@@ -1,8 +1,8 @@
-# CarePoint operations dashboard
+# Shreya’s CarePoint operations dashboard
 
 Shreya Thapa Magar · Missions E, G and H · MySQL 8.0.18+ and Python 3.12
 
-[Walkthrough](../Evidence/Shreya/walkthrough.mp4) · [Contribution report](../reports/Shreya.md) · [Incidents](../incidents/Shreya.md) · [12 queries](../sql/analytics/reports.sql) · [MySQL views](../sql/analytics/views.sql)
+[Shreya Demo Video](../Evidence/Shreya/Shreya_Demo_Video.mp4) · [Silent walkthrough](../Evidence/Shreya/walkthrough.mp4) · [Shreya Contribution Report](../reports/Shreya_Contribution_Report.md) · [Incidents](../incidents/Shreya.md) · [12 queries](../sql/analytics/reports.sql) · [MySQL views](../sql/analytics/views.sql)
 
 ![CarePoint synthetic dashboard](../Screenshots/Shreya/01_overview.png)
 
@@ -69,4 +69,4 @@ python -m pytest -q tests/test_shreya.py -k team_dashboard
 python -m streamlit run dashboard/app.py
 ```
 
-Each run checks the combined CSV contents against all 12 snapshot files, confirms warehouse counts and compares financial totals directly to the source. The UI test checks the department filter, both reconciliations, a patient timeline, all 12 reports and the latest 11 source scorecards. The handoff does not contain quarantine payloads. The message WARNING reflects the supplied quality checks. The screenshots and [silent video](../Evidence/Shreya/walkthrough.mp4) use the two team batches. Follow the [timed script](../Evidence/Shreya/speaking_script.md) for narration.
+Each run checks the combined CSV contents against all 12 snapshot files, confirms warehouse counts and compares financial totals directly to the source. The UI test checks the department filter, both reconciliations, a patient timeline, all 12 reports and the latest 11 source scorecards. The handoff does not contain quarantine payloads. The message WARNING reflects the supplied quality checks. The screenshots and [silent video](../Evidence/Shreya/walkthrough.mp4) use the two team batches. The [timed script](../Evidence/Shreya/speaking_script.md) follows Shreya’s narrated version. The silent version uses ten seconds per scene.
