@@ -1,0 +1,36 @@
+test_all_incidents_have_reasons (test_jyothsna_quality.FullData.test_all_incidents_have_reasons) ... ok
+test_all_rows_accounted (test_jyothsna_quality.FullData.test_all_rows_accounted) ... ok
+test_all_twelve_csvs (test_jyothsna_quality.FullData.test_all_twelve_csvs) ... ok
+test_canonical_history_no_duplicates (test_jyothsna_quality.FullData.test_canonical_history_no_duplicates) ... ok
+test_late_result_updates (test_jyothsna_quality.FullData.test_late_result_updates) ... ok
+test_no_duplicate_reference (test_jyothsna_quality.FullData.test_no_duplicate_reference) ... ok
+test_no_orphan_clean (test_jyothsna_quality.FullData.test_no_orphan_clean) ... ok
+test_quality_block_and_recovery (test_jyothsna_quality.FullData.test_quality_block_and_recovery) ... ok
+test_raw_not_overwritten (test_jyothsna_quality.FullData.test_raw_not_overwritten) ... ok
+test_scale (test_jyothsna_quality.FullData.test_scale) ... ok
+test_scd2_40_real_changes (test_jyothsna_quality.FullData.test_scd2_40_real_changes) ... ok
+test_two_batch_merge_replay (test_jyothsna_quality.FullData.test_two_batch_merge_replay) ... ok
+test_amount_precision (test_jyothsna_quality.Rules.test_amount_precision) ... ok
+test_bad_date (test_jyothsna_quality.Rules.test_bad_date) ... ok
+test_date_variants (test_jyothsna_quality.Rules.test_date_variants) ... ok
+test_exact_alias_matches (test_jyothsna_quality.Rules.test_exact_alias_matches) ... ok
+test_gate_critical (test_jyothsna_quality.Rules.test_gate_critical) ... ok
+test_gate_pass_never_publishes (test_jyothsna_quality.Rules.test_gate_pass_never_publishes) ... ok
+test_gate_pending (test_jyothsna_quality.Rules.test_gate_pending) ... ok
+test_gate_reconciliation_failure (test_jyothsna_quality.Rules.test_gate_reconciliation_failure) ... ok
+test_gender_standardization (test_jyothsna_quality.Rules.test_gender_standardization) ... ok
+test_invalid_admission (test_jyothsna_quality.Rules.test_invalid_admission) ... ok
+test_invalid_bill_total (test_jyothsna_quality.Rules.test_invalid_bill_total) ... ok
+test_invalid_visit_order (test_jyothsna_quality.Rules.test_invalid_visit_order) ... ok
+test_name_only_never_merges (test_jyothsna_quality.Rules.test_name_only_never_merges) ... ok
+test_namespace_collision_separated (test_jyothsna_quality.Rules.test_namespace_collision_separated) ... ok
+test_partial_match_review (test_jyothsna_quality.Rules.test_partial_match_review) ... ok
+test_quantity_precision (test_jyothsna_quality.Rules.test_quantity_precision) ... ok
+test_same_namespace_conflict (test_jyothsna_quality.Rules.test_same_namespace_conflict) ... ok
+test_same_timestamp_conflict (test_jyothsna_quality.Rules.test_same_timestamp_conflict) ... ok
+test_scd2_interval_and_replay (test_jyothsna_quality.Rules.test_scd2_interval_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 20.307s
+
+OK

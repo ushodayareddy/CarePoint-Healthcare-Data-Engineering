@@ -1,0 +1,13 @@
+batch_id,source_name,reason_code,severity,disposition,count
+batch_001,bills.csv,STANDARDISED,,ACCEPTED,6342
+batch_001,patient_master.csv,OPTIONAL_PATIENT_ATTRIBUTE_MISSING,WARNING,ACCEPTED,1
+batch_001,payments.csv,STANDARDISED,,ACCEPTED,6202
+batch_001,pharmacy_dispensing.csv,DISPENSING_VARIANCE,WARNING,ACCEPTED,514
+batch_001,pharmacy_dispensing.csv,STANDARDISED,,ACCEPTED,5776
+batch_001,prescriptions.csv,STANDARDISED,,ACCEPTED,6500
+batch_002,bills.csv,STANDARDISED,,ACCEPTED,294
+batch_002,lab_orders.csv,LATE_LAB_RESULT,WARNING,ACCEPTED,3
+batch_002,payments.csv,STANDARDISED,,ACCEPTED,286
+batch_002,pharmacy_dispensing.csv,DISPENSING_VARIANCE,WARNING,ACCEPTED,24
+batch_002,pharmacy_dispensing.csv,STANDARDISED,,ACCEPTED,266
+batch_002,prescriptions.csv,STANDARDISED,,ACCEPTED,300

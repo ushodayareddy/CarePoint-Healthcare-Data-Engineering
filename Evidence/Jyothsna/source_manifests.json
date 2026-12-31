@@ -1,0 +1,410 @@
+{
+  "original": [
+    {
+      "batch": "batch_001",
+      "file": "department_master.csv",
+      "rows": 9,
+      "sha256": "149d9f3aae9c33ccce58d619a6640dd2bdac831fae534ffbd288a6eeba837fac"
+    },
+    {
+      "batch": "batch_001",
+      "file": "doctor_master.csv",
+      "rows": 40,
+      "sha256": "81e49101ca3f428063bbe0e9b88b00ad1589dfb664e8b65ccc31a7670f7abe82"
+    },
+    {
+      "batch": "batch_001",
+      "file": "patient_master.csv",
+      "rows": 5305,
+      "sha256": "0b2fd4cbf75059754896a4ff7fb8eb2c991056518d5f506658a2128d5ede470a"
+    },
+    {
+      "batch": "batch_001",
+      "file": "appointments.csv",
+      "rows": 8505,
+      "sha256": "46188be15cb429cd4466d2f861dc63bbdd773fcd9f4cc7d2dcd68deb1484fe9b"
+    },
+    {
+      "batch": "batch_001",
+      "file": "visits.csv",
+      "rows": 6500,
+      "sha256": "f2b2172318bbbf661e9ad60a12521399aee70eac562e2e205a8619b885172336"
+    },
+    {
+      "batch": "batch_001",
+      "file": "lab_orders.csv",
+      "rows": 4876,
+      "sha256": "56f4172af6a489a058a535e4a52dd6d0c544ebaf95e398d1b01564a10fbcb28a"
+    },
+    {
+      "batch": "batch_001",
+      "file": "prescriptions.csv",
+      "rows": 6501,
+      "sha256": "f413ef40345fed5d64213967afc3cdf0fb4ed276816c500fe0c7c4ca8b831a3f"
+    },
+    {
+      "batch": "batch_001",
+      "file": "pharmacy_dispensing.csv",
+      "rows": 6291,
+      "sha256": "79e6c4d3c5262bbd83edc762608e7e2cacfa20703fa43c894312c09620535281"
+    },
+    {
+      "batch": "batch_001",
+      "file": "admissions_discharge.csv",
+      "rows": 814,
+      "sha256": "2733050cf5872259da87287b96e36e7f00949d70566899c5ea580782df46618c"
+    },
+    {
+      "batch": "batch_001",
+      "file": "bills.csv",
+      "rows": 6343,
+      "sha256": "6ce7c4e92941bc6ba5e3361931dd0f6555ab40a5acab7208b87fc3eb15c3db6b"
+    },
+    {
+      "batch": "batch_001",
+      "file": "payments.csv",
+      "rows": 6206,
+      "sha256": "2513784556f6d7146f1dd289a509fed00477a198b3f46579d6359cf70d6d71bc"
+    },
+    {
+      "batch": "batch_002",
+      "file": "department_master.csv",
+      "rows": 2,
+      "sha256": "5a6066c8cb18225250a37585f6c05c59b041656e9f77bb35e9623349268cc94c"
+    },
+    {
+      "batch": "batch_002",
+      "file": "doctor_master.csv",
+      "rows": 1,
+      "sha256": "1d3c48539d8263a39623680b15338206317b8e4d1e2191481c881e08fbccb1dd"
+    },
+    {
+      "batch": "batch_002",
+      "file": "patient_master.csv",
+      "rows": 240,
+      "sha256": "dbc9bd2a6aa97fa49750d7ab35555afe1c2b195073435196e2ed1aede300112b"
+    },
+    {
+      "batch": "batch_002",
+      "file": "appointments.csv",
+      "rows": 400,
+      "sha256": "3c5cfd522fbf87f60f6684c17a13f1dce7e0048a960fd249fe3c7a202722bb1b"
+    },
+    {
+      "batch": "batch_002",
+      "file": "visits.csv",
+      "rows": 300,
+      "sha256": "e2c1658ea6d34b6d3e111b170e1ce3ffab43a16b9e95c55245f7a9e99c7443be"
+    },
+    {
+      "batch": "batch_002",
+      "file": "lab_orders.csv",
+      "rows": 228,
+      "sha256": "dfb7bb2bccaa759e829704e4c9ff02575efc280e985b6212cfc8d1827e74843e"
+    },
+    {
+      "batch": "batch_002",
+      "file": "prescriptions.csv",
+      "rows": 300,
+      "sha256": "00cd7652180b711b49b66d74c139fd2df8ba6e8092f2c6a6f0798c6cf7082bf5"
+    },
+    {
+      "batch": "batch_002",
+      "file": "pharmacy_dispensing.csv",
+      "rows": 290,
+      "sha256": "ad8a7607f5b6da394d5b78aa345c2749f09240e048576bd927c2d35229c0b7d6"
+    },
+    {
+      "batch": "batch_002",
+      "file": "admissions_discharge.csv",
+      "rows": 38,
+      "sha256": "043c0f00a19231a3995252f3c0b860c3b76c1e985f370bfc39e13c67c41c0ed4"
+    },
+    {
+      "batch": "batch_002",
+      "file": "bills.csv",
+      "rows": 294,
+      "sha256": "cce0004bb4a0421b98b5a733fc7d973b50dd2c8541107e1e5eeb754566d0fd90"
+    },
+    {
+      "batch": "batch_002",
+      "file": "payments.csv",
+      "rows": 287,
+      "sha256": "0130a5d969a19f9d67ce51d1b119230ac437095cdda37f822c390e8a8eecb043"
+    }
+  ],
+  "scenario": [
+    [
+      "batch_001",
+      "appointments",
+      "FORMAT_VARIANT",
+      "REISSUE_ORIGINAL"
+    ],
+    [
+      "batch_001",
+      "patient_master",
+      "STANDARDISE",
+      "REISSUE_ORIGINAL"
+    ],
+    [
+      "batch_001",
+      "patient_master",
+      "EXACT_DUPLICATE",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "patient_master",
+      "SAME_NAMESPACE_ID_COLLISION",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "patient_master",
+      "UNCERTAIN_IDENTITY",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "patient_master",
+      "NAME_ONLY_NOT_MERGED",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "appointments",
+      "ORPHAN_PATIENT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "appointments",
+      "ORPHAN_DEPARTMENT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "appointments",
+      "INVALID_STATUS",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "appointments",
+      "NULL_KEY",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "visits",
+      "INVALID_CONSULTATION_CHRONOLOGY",
+      "REISSUE_ORIGINAL"
+    ],
+    [
+      "batch_001",
+      "admissions_discharge",
+      "INVALID_ADMISSION_CHRONOLOGY",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "lab_orders",
+      "MISSING_VISIT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "prescriptions",
+      "NEGATIVE_QUANTITY",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "pharmacy_dispensing",
+      "MEDICINE_MISMATCH",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "bills",
+      "FINANCIAL_MISMATCH",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "payments",
+      "NEGATIVE_PAYMENT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "payments",
+      "ORPHAN_PAYMENT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "payments",
+      "DUPLICATE_PAYMENT_KEY",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "payments",
+      "DUPLICATE_TRANSACTION",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_002",
+      "payments",
+      "REPLAY_PREVIOUS_EXPORT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "department_master",
+      "INACTIVE_DEPARTMENT",
+      "VOID_SYNTHETIC_EXTRA"
+    ],
+    [
+      "batch_001",
+      "appointments",
+      "INACTIVE_DEPT_REFERENCE",
+      "VOID_SYNTHETIC_EXTRA"
+    ]
+  ],
+  "synthetic_source_reissue": [
+    {
+      "batch": "batch_001",
+      "file": "department_master.csv",
+      "rows": 8,
+      "sha256": "53c5563eac3f16c31fa1c9f79744e5d4192f666119f5351b72459b75e6ec3a02"
+    },
+    {
+      "batch": "batch_001",
+      "file": "doctor_master.csv",
+      "rows": 40,
+      "sha256": "81e49101ca3f428063bbe0e9b88b00ad1589dfb664e8b65ccc31a7670f7abe82"
+    },
+    {
+      "batch": "batch_001",
+      "file": "patient_master.csv",
+      "rows": 5301,
+      "sha256": "aa4f8c60a46aee0b0aff3bb1808fcc2f7ddee3d9aded2462a9c5575636cf10ec"
+    },
+    {
+      "batch": "batch_001",
+      "file": "appointments.csv",
+      "rows": 8500,
+      "sha256": "4c409e7524322a8fd5ca9dd74607ee96aaf18383eca1d0499a220c2733a3ecd6"
+    },
+    {
+      "batch": "batch_001",
+      "file": "visits.csv",
+      "rows": 6500,
+      "sha256": "9bcb36baca022fcaf72b90ac56e73281f265323696127b7c0e0ba697c9d29af4"
+    },
+    {
+      "batch": "batch_001",
+      "file": "lab_orders.csv",
+      "rows": 4875,
+      "sha256": "0fb7df3f81a70404d96bfc3a065b8abe1fe2805c1b94186e978dd140b84e23af"
+    },
+    {
+      "batch": "batch_001",
+      "file": "prescriptions.csv",
+      "rows": 6500,
+      "sha256": "c62dea18fa5dfc5a67448186c87ef1f126cf1ba506f8814d8afd6b69cb73cee8"
+    },
+    {
+      "batch": "batch_001",
+      "file": "pharmacy_dispensing.csv",
+      "rows": 6290,
+      "sha256": "69f6ee1d4590fe79a3f4570f44b11939d77e50b4415163b7c86ec2c67119fea2"
+    },
+    {
+      "batch": "batch_001",
+      "file": "admissions_discharge.csv",
+      "rows": 813,
+      "sha256": "ccff288e01e102a7529caa7538b0bed5a6624199d171011d5cd6f36ae3d521d2"
+    },
+    {
+      "batch": "batch_001",
+      "file": "bills.csv",
+      "rows": 6342,
+      "sha256": "d12d66ec0df0acef7c42ae9f557e5ea39b6211fde9dd4ee89f0645b68b1b8fd2"
+    },
+    {
+      "batch": "batch_001",
+      "file": "payments.csv",
+      "rows": 6202,
+      "sha256": "c97a8732a309fb4c71814582bf9823794da1c94145be193a340065efb46b8daa"
+    },
+    {
+      "batch": "batch_002",
+      "file": "department_master.csv",
+      "rows": 2,
+      "sha256": "5a6066c8cb18225250a37585f6c05c59b041656e9f77bb35e9623349268cc94c"
+    },
+    {
+      "batch": "batch_002",
+      "file": "doctor_master.csv",
+      "rows": 1,
+      "sha256": "1d3c48539d8263a39623680b15338206317b8e4d1e2191481c881e08fbccb1dd"
+    },
+    {
+      "batch": "batch_002",
+      "file": "patient_master.csv",
+      "rows": 240,
+      "sha256": "dbc9bd2a6aa97fa49750d7ab35555afe1c2b195073435196e2ed1aede300112b"
+    },
+    {
+      "batch": "batch_002",
+      "file": "appointments.csv",
+      "rows": 400,
+      "sha256": "3c5cfd522fbf87f60f6684c17a13f1dce7e0048a960fd249fe3c7a202722bb1b"
+    },
+    {
+      "batch": "batch_002",
+      "file": "visits.csv",
+      "rows": 300,
+      "sha256": "e2c1658ea6d34b6d3e111b170e1ce3ffab43a16b9e95c55245f7a9e99c7443be"
+    },
+    {
+      "batch": "batch_002",
+      "file": "lab_orders.csv",
+      "rows": 228,
+      "sha256": "dfb7bb2bccaa759e829704e4c9ff02575efc280e985b6212cfc8d1827e74843e"
+    },
+    {
+      "batch": "batch_002",
+      "file": "prescriptions.csv",
+      "rows": 300,
+      "sha256": "00cd7652180b711b49b66d74c139fd2df8ba6e8092f2c6a6f0798c6cf7082bf5"
+    },
+    {
+      "batch": "batch_002",
+      "file": "pharmacy_dispensing.csv",
+      "rows": 290,
+      "sha256": "ad8a7607f5b6da394d5b78aa345c2749f09240e048576bd927c2d35229c0b7d6"
+    },
+    {
+      "batch": "batch_002",
+      "file": "admissions_discharge.csv",
+      "rows": 38,
+      "sha256": "043c0f00a19231a3995252f3c0b860c3b76c1e985f370bfc39e13c67c41c0ed4"
+    },
+    {
+      "batch": "batch_002",
+      "file": "bills.csv",
+      "rows": 294,
+      "sha256": "cce0004bb4a0421b98b5a733fc7d973b50dd2c8541107e1e5eeb754566d0fd90"
+    },
+    {
+      "batch": "batch_002",
+      "file": "payments.csv",
+      "rows": 286,
+      "sha256": "d6450c3bac14f7cb62081b0fab3c60fbf84d070561ab7d5363aac6bbbc7c18d4"
+    }
+  ]
+}
