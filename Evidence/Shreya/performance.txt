@@ -1,0 +1,10 @@
+EXPLAIN
+-> Table scan on <temporary>  (actual time=0.459..0.459 rows=3 loops=1)
+    -> Aggregate using temporary table  (actual time=0.458..0.458 rows=3 loops=1)
+        -> Filter: (appointment.department_key = 1)  (cost=142 rows=52.5) (actual time=0.0611..0.412 rows=89 loops=1)
+            -> Index range scan on appointment using idx_appointment_datetime over ('2026-12-03 00:00:00' <= appointment_datetime < '2026-12-04 00:00:00'), with index condition: ((appointment.appointment_datetime >= <cache>((@`day`))) and (appointment.appointment_datetime < <cache>(((@`day`) + interval 1 day))))  (cost=142 rows=315) (actual time=0.0594..0.401 rows=315 loops=1)
+
+EXPLAIN
+-> Table scan on <temporary>  (actual time=0.141..0.141 rows=3 loops=1)
+    -> Aggregate using temporary table  (actual time=0.141..0.141 rows=3 loops=1)
+        -> Index range scan on appointment using idx_appointment_dept_date over (department_key = 1 AND '2026-12-03 00:00:00' <= appointment_datetime < '2026-12-04 00:00:00'), with index condition: ((appointment.department_key = 1) and (appointment.appointment_datetime >= <cache>((@`day`))) and (appointment.appointment_datetime < <cache>(((@`day`) + interval 1 day))))  (cost=40.3 rows=89) (actual time=0.0201..0.105 rows=89 loops=1)
