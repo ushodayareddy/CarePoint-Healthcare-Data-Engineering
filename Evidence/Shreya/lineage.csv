@@ -1,0 +1,3 @@
+department_key,bill_date,bill_id,source_system,payment_id,amount,batch_id,source_file,run_id
+1,2026-12-03,B1,CAREPOINT,P1-0,250.0,shreya_demo_001,payments.csv,DEMO-001
+1,2026-12-03,B1,CAREPOINT,P1-1,500.0,shreya_demo_001,payments.csv,DEMO-001

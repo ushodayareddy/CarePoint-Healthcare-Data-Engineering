@@ -1,0 +1,52 @@
+batch_001 department 8 new 0 revised
+batch_001 patient 5200 new 0 revised
+batch_001 doctor 40 new 0 revised
+batch_001 patient_cross_reference 5301 new 0 revised
+batch_001 appointment 8500 new 0 revised
+batch_001 visit 6500 new 0 revised
+batch_001 lab_order 4875 new 0 revised
+batch_001 prescription 6500 new 0 revised
+batch_001 pharmacy_dispensing 6290 new 0 revised
+batch_001 admission 813 new 0 revised
+batch_001 bill 6342 new 0 revised
+batch_001 payment 6202 new 0 revised
+batch_001 lab backlog 3.0 net 5751240.0
+batch_002 department 1 new 1 revised
+batch_002 patient 200 new 40 revised
+batch_002 doctor 1 new 0 revised
+batch_002 patient_cross_reference 200 new 0 revised
+batch_002 appointment 400 new 0 revised
+batch_002 visit 300 new 0 revised
+batch_002 lab_order 225 new 3 revised
+batch_002 prescription 300 new 0 revised
+batch_002 pharmacy_dispensing 290 new 0 revised
+batch_002 admission 38 new 0 revised
+batch_002 bill 293 new 1 revised
+batch_002 payment 286 new 0 revised
+batch_002 lab backlog 0.0 net 6016705.0
+All 12 merged source maps match the final snapshot. MySQL row counts match.
+Verified source totals 6016705.00 net 5605420.00 collected 93.16 %
+    department_name  appointments  missed  visits  completed  wait_sum  timed  labs  pending  prescriptions  rx_exceptions  net_revenue  collected
+Cardiology Services          1103   173.0     843      843.0   16823.0    843   843      0.0            843           94.0     776940.0   723975.0
+          Emergency          1103   174.0     843      843.0   16833.0    843   843      0.0            843           95.0     776525.0   724350.0
+   General Medicine          1103   173.0     844      844.0   16823.0    844   844      0.0            844           96.0     818470.0   762000.0
+        Orthopedics          1103   172.0     844      844.0   16874.0    844     0      0.0            844           94.0     612830.0   571130.0
+        Diagnostics          1102   174.0     842      842.0   16833.0    842   842      0.0            842           94.0     775890.0   722940.0
+          Neurology          1102   173.0     841      841.0   16830.0    841   841      0.0            841           92.0     816370.0   761505.0
+         Pediatrics          1102   173.0     842      842.0   16817.0    842   842      0.0            842           94.0     775680.0   722220.0
+            Surgery          1102   174.0     841      841.0   16774.0    841     0      0.0            841           93.0     611790.0   568925.0
+     Rehabilitation            80    13.0      60       60.0    1183.0     60    45      0.0             60            6.0      52210.0    48375.0
+Q01 260 rows
+Q02 9 rows
+Q03 65 rows
+Q04 9 rows
+Q05 27 rows
+Q06 0 rows
+Q07 6800 rows
+Q08 65 rows
+Q09 6635 rows
+Q10 2 rows
+Q11 5400 rows
+Q12 9 rows
+{'MATCHED': 6042, 'PARTIAL': 387, 'UNDISPENSED': 220, 'EXCESS': 151}
+{'FULLY_PAID': 5868, 'PARTIAL': 337, 'UNPAID': 290, 'OVERPAID': 140}

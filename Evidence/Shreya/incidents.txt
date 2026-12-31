@@ -1,0 +1,17 @@
+department 6
+doctor 6
+patient 5000
+patient_cross_reference 5000
+appointment 8690
+visit 7661
+lab_order 6574
+prescription 5742
+pharmacy_dispensing 5733
+admission 708
+bill 7661
+payment 7676
+Screen 1 [{'reason_code': 'LAB_WITHOUT_VISIT', 'n': 1}, {'reason_code': 'MEDICINE_MISMATCH', 'n': 1}, {'reason_code': 'ORPHAN_PAYMENT', 'n': 1}, {'reason_code': 'UNMATCHED_DISPENSING', 'n': 1}]
+Screen 2 [{'reason_code': 'LAB_WITHOUT_VISIT', 'n': 1}, {'reason_code': 'MEDICINE_MISMATCH', 'n': 1}, {'reason_code': 'ORPHAN_PAYMENT', 'n': 1}, {'reason_code': 'UNMATCHED_DISPENSING', 'n': 1}]
+Before [{'bill_id': 'B1', 'net_amount': 750.0, 'collected': 750.0, 'balance': 0.0, 'payment_state': 'FULLY_PAID'}]
+Applied True [{'bill_id': 'B1', 'net_amount': 900.0, 'collected': 750.0, 'balance': 150.0, 'payment_state': 'PARTIAL'}]
+Applied False [{'bill_id': 'B1', 'net_amount': 900.0, 'collected': 750.0, 'balance': 150.0, 'payment_state': 'PARTIAL'}]
