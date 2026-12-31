@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/knikhil/Desktop/CarePoint-Healthcare-Data-Engineering/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/knikhil/Desktop/CarePoint-Healthcare-Data-Engineering
+plugins: cov-7.1.0, anyio-4.17.0, Faker-40.83.0
+collecting ... collected 15 items
+
+tests/shared_acceptance.py::TestSharedWarehouse::test_01_schema PASSED   [  6%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_02_analytical_views PASSED [ 13%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_03_reports_and_department_totals PASSED [ 20%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_04_business_rows_and_load_audit PASSED [ 26%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_05_patient_identity PASSED [ 33%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_06_appointments PASSED [ 40%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_07_completed_visits PASSED [ 46%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_08_labs PASSED     [ 53%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_09_prescription_links PASSED [ 60%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_10_bills PASSED    [ 66%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_11_payment_reconciliation PASSED [ 73%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_12_pharmacy_reconciliation PASSED [ 80%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_13_patient_journey PASSED [ 86%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_14_quality_by_batch PASSED [ 93%]
+tests/shared_acceptance.py::TestSharedWarehouse::test_15_publication_remains_pending PASSED [100%]
+
+============================== 15 passed in 2.12s ==============================

@@ -1,0 +1,28 @@
+test_code,department_name,resulted,avg_turnaround_min
+TEST01,Cardiology Services,281,256.07
+TEST01,Pediatrics,281,341.23
+TEST01,Rehabilitation,5,135.0
+TEST02,General Medicine,281,255.85
+TEST02,Neurology,281,256.28
+TEST02,Rehabilitation,5,135.0
+TEST03,Diagnostics,281,256.92
+TEST03,Emergency,281,255.64
+TEST03,Rehabilitation,5,135.0
+TEST05,Cardiology Services,280,320.87
+TEST05,Pediatrics,282,256.91
+TEST05,Rehabilitation,5,135.0
+TEST06,General Medicine,281,255.64
+TEST06,Neurology,281,256.07
+TEST06,Rehabilitation,5,135.0
+TEST07,Diagnostics,281,255.85
+TEST07,Emergency,281,256.28
+TEST07,Rehabilitation,5,135.0
+TEST09,Cardiology Services,282,361.66
+TEST09,Pediatrics,279,256.29
+TEST09,Rehabilitation,5,135.0
+TEST10,General Medicine,282,256.91
+TEST10,Neurology,279,255.65
+TEST10,Rehabilitation,5,135.0
+TEST11,Diagnostics,280,255.64
+TEST11,Emergency,281,256.07
+TEST11,Rehabilitation,5,135.0

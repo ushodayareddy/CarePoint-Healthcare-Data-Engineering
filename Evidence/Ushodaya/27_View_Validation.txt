@@ -1,0 +1,14 @@
+============================================================
+CAREPOINT ANALYTICAL VIEW VALIDATION
+============================================================
+cp_visit                                 6,800
+cp_lab                                   5,100
+cp_stay                                    851
+cp_pharmacy                              6,800
+cp_billing                               6,635
+cp_journey                              59,263
+cp_exceptions                            3,244
+cp_collection_lineage                    6,345
+============================================================
+ALL 8 VIEWS QUERIED SUCCESSFULLY
+============================================================

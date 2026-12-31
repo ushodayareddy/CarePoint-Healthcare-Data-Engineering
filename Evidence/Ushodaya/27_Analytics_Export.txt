@@ -1,0 +1,12 @@
+01  Daily appointments                  260 rows
+02  Appointment conversion                9 rows
+03  Waiting by check-in day              65 rows
+04  Consultation duration                 9 rows
+05  Lab turnaround                       27 rows
+06  Overdue lab orders                    0 rows
+07  Prescription fulfilment           6,800 rows
+08  Daily revenue                        65 rows
+09  Bill reconciliation               6,635 rows
+10  Inpatient stays                       2 rows
+11  Canonical revisits                5,400 rows
+12  Department scorecard                  9 rows
