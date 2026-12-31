@@ -69,4 +69,4 @@ python -m pytest -q tests/test_shreya.py -k team_dashboard
 python -m streamlit run dashboard/app.py
 ```
 
-Each run checks the combined CSV contents against all 12 snapshot files, confirms warehouse counts and compares financial totals directly to the source. The UI test checks the department filter, both reconciliations, a patient timeline, all 12 reports and the latest 11 source scorecards. The handoff does not contain quarantine payloads. The message WARNING reflects the supplied quality checks. The screenshots and video illustrate the separate incident fixture.
+Each run checks the combined CSV contents against all 12 snapshot files, confirms warehouse counts and compares financial totals directly to the source. The UI test checks the department filter, both reconciliations, a patient timeline, all 12 reports and the latest 11 source scorecards. The handoff does not contain quarantine payloads. The message WARNING reflects the supplied quality checks. The screenshots and [silent video](../Evidence/Shreya/walkthrough.mp4) use the two team batches. Follow the [timed script](../Evidence/Shreya/speaking_script.md) for narration.
