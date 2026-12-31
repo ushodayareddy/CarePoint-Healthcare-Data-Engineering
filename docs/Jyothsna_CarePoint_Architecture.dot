@@ -1,0 +1,18 @@
+digraph CarePoint {
+ graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.5, fontname="Arial", label="CarePoint | Jyothsna — Missions A, B and F", labelloc=t, fontsize=22];
+ node [shape=box, style="rounded,filled", color="#1B4965", fillcolor="#E9F4F8", fontname="Arial", fontsize=12, margin="0.18,0.12"];
+ edge [color="#416778", fontname="Arial", fontsize=10];
+ raw [label="11 synthetic raw feeds\nFull + incremental\nOriginal SHA-256 preserved"];
+ profile [label="Mission A\nPandas profiling\nKeys, nulls, types, duplicates"];
+ clean [label="Mission B\nStandardise and validate\nNamespace identity matching"];
+ qc [label="Mission F\nCritical / warning rules\nBatch scorecards"];
+ q [label="Quarantine + unresolved\nReason code + row hash", fillcolor="#FCE8E6", color="#A34239"];
+ scd [label="Canonical cross-reference\nSCD Type 2 history", fillcolor="#DEF2E9", color="#2E7454"];
+ gate [label="Quality publication gate\nBlock critical failures", fillcolor="#FFF3CF", color="#A16A11"];
+ reissue [label="Synthetic source reissue\nCorrect or void + audit", fillcolor="#FDF5E4", color="#A16A11"];
+ handoff [label="12 clean CSVs\nBatch 001 + batch 002\nCombined snapshot", fillcolor="#DEF2E9", color="#2E7454"];
+ team [label="Usha: MySQL warehouse / ETL\nShreya: reconciliation / analytics\nTrusted publication pending", fillcolor="#F1F3F5"];
+ raw -> profile -> clean -> qc -> gate -> handoff -> team;
+ clean -> scd -> handoff;
+ qc -> q -> reissue -> clean;
+}

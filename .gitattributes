@@ -1,0 +1,4 @@
+data/raw/batch_001/*.csv -text
+data/raw/batch_002/*.csv -text
+data/clean/batch_001/*.csv -text
+data/clean/batch_002/*.csv -text

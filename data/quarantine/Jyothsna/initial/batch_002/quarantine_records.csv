@@ -1,0 +1,2 @@
+batch_id,source_name,source_row,source_system,source_record_id,disposition,reason_code,severity,canonical_patient_id,corrected,late_arriving,original_sha256,resolution_status
+batch_002,payments.csv,288,CAREPOINT,PAY0000013,DUPLICATE,EXACT_BATCH_REPLAY,WARNING,,0,0,a5d3dd076d92b4610eb120d02784e6f0e5466bde7f47def7003b77930110e59a,REJECTED

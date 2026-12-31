@@ -1,0 +1,59 @@
+{
+  "batch_clean_rows": {
+    "batch_001": {
+      "admissions_discharge": 813,
+      "appointments": 8498,
+      "bills": 6339,
+      "department_master": 9,
+      "doctor_master": 40,
+      "lab_orders": 4872,
+      "patient_cross_reference": 5300,
+      "patient_master": 5200,
+      "payments": 6199,
+      "pharmacy_dispensing": 6287,
+      "prescriptions": 6497,
+      "visits": 6497
+    },
+    "batch_002": {
+      "admissions_discharge": 38,
+      "appointments": 400,
+      "bills": 294,
+      "department_master": 2,
+      "doctor_master": 1,
+      "lab_orders": 228,
+      "patient_cross_reference": 200,
+      "patient_master": 240,
+      "payments": 286,
+      "pharmacy_dispensing": 290,
+      "prescriptions": 300,
+      "visits": 300
+    }
+  },
+  "batch_input_root": "raw",
+  "final_snapshot_rows": {
+    "admissions_discharge": 851,
+    "appointments": 8898,
+    "bills": 6632,
+    "department_master": 10,
+    "doctor_master": 41,
+    "lab_orders": 5097,
+    "patient_cross_reference": 5500,
+    "patient_master": 5400,
+    "payments": 6485,
+    "pharmacy_dispensing": 6577,
+    "prescriptions": 6797,
+    "visits": 6797
+  },
+  "publication_gate": {
+    "blocking_reason": "Source critical rules failed",
+    "eligible_for_team_publication": false,
+    "publication_status": "BLOCKED",
+    "quality_status": "FAIL",
+    "reconciliation_status": "PENDING"
+  },
+  "quarantine_count": 40,
+  "scd_changed_patients": 40,
+  "scd_rows": 5440,
+  "snapshot_sha256": "46ac6c90a937cce142065d78d1f60addd28dc409c712bea2ec0eb276af62b710",
+  "successful_payment_total": "5602440.00"
+}

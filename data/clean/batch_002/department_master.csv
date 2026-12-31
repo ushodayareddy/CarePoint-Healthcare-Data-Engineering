@@ -1,0 +1,3 @@
+department_id,department_name,department_type,active_flag
+D01,Cardiology Services,OPD,1
+D09,Rehabilitation,OPD,1

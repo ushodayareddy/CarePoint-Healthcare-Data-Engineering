@@ -1,0 +1,59 @@
+{
+  "batch_clean_rows": {
+    "batch_001": {
+      "admissions_discharge": 813,
+      "appointments": 8500,
+      "bills": 6342,
+      "department_master": 8,
+      "doctor_master": 40,
+      "lab_orders": 4875,
+      "patient_cross_reference": 5301,
+      "patient_master": 5200,
+      "payments": 6202,
+      "pharmacy_dispensing": 6290,
+      "prescriptions": 6500,
+      "visits": 6500
+    },
+    "batch_002": {
+      "admissions_discharge": 38,
+      "appointments": 400,
+      "bills": 294,
+      "department_master": 2,
+      "doctor_master": 1,
+      "lab_orders": 228,
+      "patient_cross_reference": 200,
+      "patient_master": 240,
+      "payments": 286,
+      "pharmacy_dispensing": 290,
+      "prescriptions": 300,
+      "visits": 300
+    }
+  },
+  "batch_input_root": "Jyothsna",
+  "final_snapshot_rows": {
+    "admissions_discharge": 851,
+    "appointments": 8900,
+    "bills": 6635,
+    "department_master": 9,
+    "doctor_master": 41,
+    "lab_orders": 5100,
+    "patient_cross_reference": 5501,
+    "patient_master": 5400,
+    "payments": 6488,
+    "pharmacy_dispensing": 6580,
+    "prescriptions": 6800,
+    "visits": 6800
+  },
+  "publication_gate": {
+    "blocking_reason": "Awaiting warehouse and reconciliation sign-off",
+    "eligible_for_team_publication": false,
+    "publication_status": "PENDING",
+    "quality_status": "WARNING",
+    "reconciliation_status": "PENDING"
+  },
+  "quarantine_count": 0,
+  "scd_changed_patients": 40,
+  "scd_rows": 5440,
+  "snapshot_sha256": "30d44b17628550a095b35b5fc23c6ff84bc93e076b9ae6ba62733eb2e9c9110f",
+  "successful_payment_total": "5605420.00"
+}
