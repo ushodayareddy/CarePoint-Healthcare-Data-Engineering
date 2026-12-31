@@ -1,0 +1,31 @@
+=================================================================
+CAREPOINT HEALTHCARE DATA ENGINEERING
+MISSION C - SQL EXECUTION
+=================================================================
+SQL File: sql/03_operational_tables.sql
+SQL Execution: SUCCESS
+-----------------------------------------------------------------
+CURRENT WAREHOUSE TABLES
+-----------------------------------------------------------------
+01. admission
+02. appointment
+03. bill
+04. data_quality_results
+05. department
+06. doctor
+07. etl_run_control
+08. etl_watermark
+09. lab_order
+10. patient
+11. patient_cross_reference
+12. payment
+13. pharmacy_dispensing
+14. prescription
+15. publication_status
+16. quarantine_records
+17. recovery_log
+18. visit
+-----------------------------------------------------------------
+Total Tables: 18
+DATABASE EXECUTION COMPLETED SUCCESSFULLY
+=================================================================

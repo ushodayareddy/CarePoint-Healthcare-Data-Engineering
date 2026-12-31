@@ -1,0 +1,10 @@
+department_name,booked,converted,conversion_pct
+Cardiology Services,1103,834.0,75.61
+Diagnostics,1102,834.0,75.68
+Emergency,1103,833.0,75.52
+General Medicine,1103,834.0,75.61
+Neurology,1102,833.0,75.59
+Orthopedics,1103,834.0,75.61
+Pediatrics,1102,834.0,75.68
+Rehabilitation,80,59.0,73.75
+Surgery,1102,833.0,75.59

@@ -1,0 +1,3 @@
+department_id,department_name,department_type,active_flag
+D01,Cardiology,OPD,0
+D03,Diagnostics,LAB,1

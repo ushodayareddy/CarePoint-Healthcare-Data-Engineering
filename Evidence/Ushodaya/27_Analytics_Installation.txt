@@ -1,0 +1,17 @@
+=================================================================
+CAREPOINT ANALYTICAL VIEW INSTALLATION
+=================================================================
+Database: carepoint_healthcare_dw
+cp_visit                         CREATED
+cp_lab                           CREATED
+cp_stay                          CREATED
+cp_pharmacy                      CREATED
+cp_billing                       CREATED
+cp_journey                       CREATED
+cp_exceptions                    CREATED
+cp_collection_lineage            CREATED
+=================================================================
+Total Required Views: 8
+Successfully Installed: 8
+VIEW INSTALLATION SUCCESSFUL
+=================================================================

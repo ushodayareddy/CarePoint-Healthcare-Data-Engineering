@@ -1,0 +1,9 @@
+department_id,department_name,department_type,active_flag
+D01,Cardiology,OPD,1
+D02,General Medicine,OPD,1
+D03,Emergency,ER,1
+D04,Orthopedics,OPD,1
+D05,Pediatrics,OPD,1
+D06,Neurology,OPD,1
+D07,Diagnostics,OPD,1
+D08,Surgery,OPD,1

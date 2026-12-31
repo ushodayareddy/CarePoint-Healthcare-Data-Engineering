@@ -1,0 +1,35 @@
+digraph CarePoint {
+graph [bgcolor="#F6F9FC" pad=.4 nodesep=.38 ranksep=.48 fontname="Helvetica" labelloc=t label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="6"><TR><TD><FONT POINT-SIZE="26" COLOR="#122F49"><B>CarePoint  /  Healthcare data pipeline</B></FONT></TD></TR><TR><TD><FONT COLOR="#455D73">DAY 10    •    Ushodaya Namala    •    Revision 2e589d2</FONT></TD></TR><TR><TD><FONT COLOR="#087366"><B>Teal   Tested with fixtures</B></FONT>      <FONT COLOR="#244E80"><B>Blue   Schema verified</B></FONT>      <FONT COLOR="#895714"><B>Dashed   Integration pending</B></FONT></TD></TR></TABLE>>]
+node [shape=box style="rounded,filled,dashed" color="#B98539" fillcolor="#FFF9ED" fontcolor="#65400E" fontname="Helvetica" fontsize=14 width=3.35 height=.95 penwidth=1.5]
+edge [color="#627B93" arrowsize=.75 penwidth=1.5 fontname="Helvetica" fontsize=11 fontcolor="#435A71"]
+raw [label="01   Source batches\nCSV / JSON ingestion\nPreserve raw files"]
+clean [label="02   Profile and clean\nStandardize fields and dates\nResolve patient identities"]
+quarantine [label="Exceptions\nQuarantine invalid rows\nReview uncertain matches"]
+{rank=same; raw clean quarantine}
+raw -> clean -> quarantine [style=dashed]
+fixture [style="rounded,filled" color="#087366" fillcolor="#087366" fontcolor=white label="Test inputs\nPatient and department masters\nTwo synthetic CSV batches"]
+etl [style="rounded,filled" color="#087366" fillcolor="#087366" fontcolor=white label="03   Python ETL\nExtract, transform and load\nFull load, delta and replay"]
+control [style="rounded,filled" color="#087366" fillcolor="#087366" fontcolor=white label="Run control and recovery\nTrack source checkpoints\nRoll back and retry failed loads"]
+{rank=same; fixture etl control}
+fixture -> etl -> control [color="#087366"]
+clean -> etl [style=dashed label="  Cleaned records"]
+temp [style="rounded,filled" color="#087366" fillcolor="#087366" fontcolor=white label="Temporary MySQL tables\n3 patients and 3 departments\nReplay added 0 duplicates"]
+warehouse [style="rounded,filled" color="#244E80" fillcolor="#244E80" fontcolor=white label="04   MySQL warehouse\n18 tables and 227 columns\nPersistent team load pending"]
+quality [label="Quality and reconciliation\nLink patient journeys\nCheck counts and balances"]
+{rank=same; temp warehouse quality}
+fixture -> temp [style=invis]
+etl -> temp [color="#087366"]
+etl -> warehouse [style=dashed label="  Persistent load"]
+warehouse -> quality [style=dashed]
+hold [label="Publication blocked\nRecord the reason\nCorrect and revalidate"]
+sql [label="05   SQL analytics\nVisit times, admissions\nBilling and payment metrics"]
+dash [label="06   Management dashboard\nHospital KPIs and trends\nDepartment scorecards"]
+{rank=same; dash sql hold}
+quality -> hold [style=dashed label="  Fail"]
+quality -> sql [style=dashed label="  Pass"]
+dash -> sql [dir=back style=dashed]
+sql -> hold [style=invis]
+warehouse -> sql [style=invis]
+raw -> fixture [style=invis]
+quarantine -> control -> quality [style=invis]
+}

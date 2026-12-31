@@ -1,0 +1,103 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/knikhil/Desktop/CarePoint-Healthcare-Data-Engineering/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/knikhil/Desktop/CarePoint-Healthcare-Data-Engineering
+plugins: cov-7.1.0, anyio-4.17.0, Faker-40.83.0
+collecting ... collected 77 items
+
+tests/test_atomic_load.py::test_commit_both_tables PASSED                [  1%]
+tests/test_atomic_load.py::test_duplicate_rolls_back_both_and_preserves_previous_batch PASSED [  2%]
+tests/test_atomic_load.py::test_active_transaction_is_preserved PASSED   [  3%]
+tests/test_jyothsna_quality.py::Rules::test_amount_precision 
+tests/test_jyothsna_quality.py::Rules::test_amount_precision PASSED      [  5%]
+tests/test_jyothsna_quality.py::Rules::test_bad_date PASSED              [  6%]
+tests/test_jyothsna_quality.py::Rules::test_date_variants PASSED         [  7%]
+tests/test_jyothsna_quality.py::Rules::test_exact_alias_matches PASSED   [  9%]
+tests/test_jyothsna_quality.py::Rules::test_gate_critical PASSED         [ 10%]
+tests/test_jyothsna_quality.py::Rules::test_gate_pass_never_publishes PASSED [ 11%]
+tests/test_jyothsna_quality.py::Rules::test_gate_pending PASSED          [ 12%]
+tests/test_jyothsna_quality.py::Rules::test_gate_reconciliation_failure PASSED [ 14%]
+tests/test_jyothsna_quality.py::Rules::test_gender_standardization PASSED [ 15%]
+tests/test_jyothsna_quality.py::Rules::test_invalid_admission PASSED     [ 16%]
+tests/test_jyothsna_quality.py::Rules::test_invalid_bill_total PASSED    [ 18%]
+tests/test_jyothsna_quality.py::Rules::test_invalid_visit_order PASSED   [ 19%]
+tests/test_jyothsna_quality.py::Rules::test_name_only_never_merges PASSED [ 20%]
+tests/test_jyothsna_quality.py::Rules::test_namespace_collision_separated PASSED [ 22%]
+tests/test_jyothsna_quality.py::Rules::test_partial_match_review PASSED  [ 23%]
+tests/test_jyothsna_quality.py::Rules::test_quantity_precision PASSED    [ 24%]
+tests/test_jyothsna_quality.py::Rules::test_same_namespace_conflict PASSED [ 25%]
+tests/test_jyothsna_quality.py::Rules::test_same_timestamp_conflict PASSED [ 27%]
+tests/test_jyothsna_quality.py::Rules::test_scd2_interval_and_replay PASSED [ 28%]
+tests/test_jyothsna_quality.py::FullData::test_all_incidents_have_reasons PASSED [ 29%]
+tests/test_jyothsna_quality.py::FullData::test_all_rows_accounted PASSED [ 31%]
+tests/test_jyothsna_quality.py::FullData::test_all_twelve_csvs PASSED    [ 32%]
+tests/test_jyothsna_quality.py::FullData::test_canonical_history_no_duplicates PASSED [ 33%]
+tests/test_jyothsna_quality.py::FullData::test_late_result_updates PASSED [ 35%]
+tests/test_jyothsna_quality.py::FullData::test_no_duplicate_reference PASSED [ 36%]
+tests/test_jyothsna_quality.py::FullData::test_no_orphan_clean PASSED    [ 37%]
+tests/test_jyothsna_quality.py::FullData::test_quality_block_and_recovery PASSED [ 38%]
+tests/test_jyothsna_quality.py::FullData::test_raw_not_overwritten PASSED [ 40%]
+tests/test_jyothsna_quality.py::FullData::test_scale PASSED              [ 41%]
+tests/test_jyothsna_quality.py::FullData::test_scd2_40_real_changes PASSED [ 42%]
+tests/test_jyothsna_quality.py::FullData::test_two_batch_merge_replay PASSED [ 44%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_admission_patient_must_match_visit PASSED [ 45%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_atomic_csv_preserves_previous_on_failure PASSED [ 46%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_atomic_raw_preserves_previous_on_failure PASSED [ 48%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_conflict_blocks_dependents_even_with_old_mapping PASSED [ 49%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_failed_corrected_gate_preserves_delivery PASSED [ 50%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_formula_text_rejected_and_export_safe 
+tests/test_jyothsna_quality.py::ReviewRegression::test_formula_text_rejected_and_export_safe PASSED [ 51%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_interrupted_delivery_restores_previous PASSED [ 53%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_late_scd_history_keeps_newest_current PASSED [ 54%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_project_lock_rejects_overlap PASSED [ 55%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_raw_only_rejects_unverified_source PASSED [ 57%]
+tests/test_jyothsna_quality.py::ReviewRegression::test_status_timestamp_bidirectional 
+tests/test_jyothsna_quality.py::ReviewRegression::test_status_timestamp_bidirectional PASSED [ 58%]
+tests/test_mission_d.py::TestMissionD::test_failed_delta_rolls_back_then_retries PASSED [ 59%]
+tests/test_mission_d.py::TestMissionD::test_full_load_both_sources PASSED [ 61%]
+tests/test_mission_d.py::TestMissionD::test_incremental_insert_and_update PASSED [ 62%]
+tests/test_mission_d.py::TestMissionD::test_invalid_flag_rejected PASSED [ 63%]
+tests/test_mission_d.py::TestMissionD::test_missing_source_is_logged PASSED [ 64%]
+tests/test_mission_d.py::TestMissionD::test_out_of_order_batches_blocked PASSED [ 66%]
+tests/test_mission_d.py::TestMissionD::test_replay_is_idempotent PASSED  [ 67%]
+tests/test_mission_d.py::TestMissionD::test_run_control_counts_and_completion PASSED [ 68%]
+tests/test_mission_d.py::TestMissionD::test_stale_batch_preserves_watermark PASSED [ 70%]
+tests/test_shreya.py::test_report_catalog PASSED                         [ 71%]
+tests/test_shreya.py::test_all_reports SKIPPED (Requires dedicated M...) [ 72%]
+tests/test_shreya.py::test_metrics SKIPPED (Requires dedicated MySQL...) [ 74%]
+tests/test_shreya.py::test_journey_links SKIPPED (Requires dedicated...) [ 75%]
+tests/test_shreya.py::test_no_fanout SKIPPED (Requires dedicated MyS...) [ 76%]
+tests/test_shreya.py::test_pharmacy SKIPPED (Requires dedicated MySQ...) [ 77%]
+tests/test_shreya.py::test_quarantine_replay SKIPPED (Requires dedic...) [ 79%]
+tests/test_shreya.py::test_bills SKIPPED (Requires dedicated MySQL demo) [ 80%]
+tests/test_shreya.py::test_correction_replay SKIPPED (Requires dedic...) [ 81%]
+tests/test_shreya.py::test_wait_and_labs SKIPPED (Requires dedicated...) [ 83%]
+tests/test_shreya.py::test_lineage SKIPPED (Requires dedicated MySQL...) [ 84%]
+tests/test_shreya.py::test_filters SKIPPED (Requires dedicated MySQL...) [ 85%]
+tests/test_shreya.py::test_dashboard SKIPPED (Requires dedicated MyS...) [ 87%]
+tests/test_shreya.py::test_team_dashboard SKIPPED (Needs team handoff)   [ 88%]
+tests/test_source_map.py::TestSourceMap::test_alias_and_totals PASSED    [ 89%]
+tests/test_source_map.py::TestSourceMap::test_duplicate PASSED           [ 90%]
+tests/test_source_map.py::TestSourceMap::test_medicine PASSED            [ 92%]
+tests/test_source_map.py::TestSourceMap::test_missing_column PASSED      [ 93%]
+tests/test_source_map.py::TestSourceMap::test_missing_master PASSED      [ 94%]
+tests/test_source_map.py::TestSourceMap::test_orphan_payment PASSED      [ 96%]
+tests/test_source_map.py::TestSourceMap::test_unresolved_identity PASSED [ 97%]
+tests/test_warehouse.py::test_warehouse PASSED                           [ 98%]
+tests/test_warehouse19.py::test_related_load_rollback_replay_and_balance PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_shreya.py:31: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:36: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:62: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:83: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:92: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:100: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:118: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:126: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:146: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:161: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:174: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:183: Requires dedicated MySQL demo
+SKIPPED [1] tests/test_shreya.py:193: Needs team handoff
+============= 64 passed, 13 skipped, 12 subtests passed in 11.10s ==============

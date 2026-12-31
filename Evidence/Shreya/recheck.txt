@@ -1,0 +1,3 @@
+payments.csv 7676 valid parent links, 1 rejected outside warehouse
+lab_orders.csv 6574 valid parent links, 1 rejected outside warehouse
+pharmacy_dispensing.csv 5733 valid parent links, 2 rejected outside warehouse

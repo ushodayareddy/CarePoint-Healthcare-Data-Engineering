@@ -1,0 +1,37 @@
+Table | Baseline | New | Existing keys | Snapshot
+department | 8 | 1 | 1 | 9
+patient | 5200 | 200 | 40 | 5400
+doctor | 40 | 1 | 0 | 41
+patient_cross_reference | 5301 | 200 | 0 | 5501
+appointment | 8500 | 400 | 0 | 8900
+visit | 6500 | 300 | 0 | 6800
+lab_order | 4875 | 225 | 3 | 5100
+prescription | 6500 | 300 | 0 | 6800
+pharmacy_dispensing | 6290 | 290 | 0 | 6580
+admission | 813 | 38 | 0 | 851
+bill | 6342 | 293 | 1 | 6635
+payment | 6202 | 286 | 0 | 6488
+TOTAL | 56571 | 2534 | 45 | 59105
+Net bills 6016705.00 | Successful payments 5605420.00 | Net gap 411285.00
+Computed payment categories {'PAID': 5868, 'PARTIAL': 337, 'UNPAID': 290, 'OVERPAID': 140}
+Gross outstanding 414785.00 | Excess payments 3500.00
+Status differences (reported, computed) {('PAID', 'OVERPAID'): 140}
+Source quality WARNING
+PASS | Batch reconstruction and source mapping | No MySQL writes
+Warehouse reconciliation and publication still pending
+Run ba14217fd42246dab828d726201622df | trial
+PASS | department                      9 rows verified
+PASS | patient                      5400 rows verified
+PASS | doctor                         41 rows verified
+PASS | patient_cross_reference      5501 rows verified
+PASS | appointment                  8900 rows verified
+PASS | visit                        6800 rows verified
+PASS | lab_order                    5100 rows verified
+PASS | prescription                 6800 rows verified
+PASS | pharmacy_dispensing          6580 rows verified
+PASS | admission                     851 rows verified
+PASS | bill                         6635 rows verified
+PASS | payment                      6488 rows verified
+Net bills 6016705.00 | Collected 5605420.00 | Outstanding 414785.00 | Excess 3500.00
+Computed {'PAID': 5868, 'PARTIAL': 337, 'UNPAID': 290, 'OVERPAID': 140} | Source statuses retained
+TRIAL PASS | 59105 business rows checked | Rollback verified

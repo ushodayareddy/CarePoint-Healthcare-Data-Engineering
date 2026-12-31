@@ -1,0 +1,17 @@
+=================================================================
+CAREPOINT HEALTHCARE DATA ENGINEERING
+MISSION C - SQL EXECUTION
+=================================================================
+SQL File: sql/02_master_tables.sql
+SQL Execution: SUCCESS
+-----------------------------------------------------------------
+CURRENT WAREHOUSE TABLES
+-----------------------------------------------------------------
+01. department
+02. doctor
+03. patient
+04. patient_cross_reference
+-----------------------------------------------------------------
+Total Tables: 4
+DATABASE EXECUTION COMPLETED SUCCESSFULLY
+=================================================================

@@ -1,0 +1,39 @@
+{
+  "corrected_publication_gate": {
+    "blocking_reason": "Awaiting warehouse and reconciliation sign-off",
+    "eligible_for_team_publication": false,
+    "publication_status": "PENDING",
+    "quality_status": "WARNING",
+    "reconciliation_status": "PENDING"
+  },
+  "corrected_rerun_replay": {
+    "batch_001_key_writes": 56571,
+    "batch_002_key_writes": 2579,
+    "replay_key_writes": 0,
+    "result": "PASS",
+    "rows_after_replay": 59105,
+    "snapshot_after": "30d44b17628550a095b35b5fc23c6ff84bc93e076b9ae6ba62733eb2e9c9110f",
+    "snapshot_before": "30d44b17628550a095b35b5fc23c6ff84bc93e076b9ae6ba62733eb2e9c9110f",
+    "successful_payment_total_after": "5605420.00",
+    "successful_payment_total_before": "5605420.00"
+  },
+  "initial_publication_gate": {
+    "blocking_reason": "Source critical rules failed",
+    "eligible_for_team_publication": false,
+    "publication_status": "BLOCKED",
+    "quality_status": "FAIL",
+    "reconciliation_status": "PENDING"
+  },
+  "invalid_chronology": {
+    "corrected_reissue_critical_errors": 0,
+    "initial_rejected": 2,
+    "result": "PASS"
+  },
+  "patient_identity_collision": {
+    "alias_same_identity_matches": true,
+    "result": "PASS",
+    "same_literal_id_different_sources_separate": true,
+    "same_namespace_collision_initial_quarantine": 2
+  },
+  "scope": "File-level synthetic quality validation. MySQL loading and downstream reconciliation remain team integration responsibilities."
+}

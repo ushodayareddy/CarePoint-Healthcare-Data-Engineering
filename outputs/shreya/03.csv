@@ -1,0 +1,66 @@
+day_key,department_name,timed_visits,avg_wait_min
+2026-12-01,Cardiology Services,117,19.99
+2026-12-01,Pediatrics,116,20.18
+2026-12-02,General Medicine,117,20.2
+2026-12-02,Neurology,116,20.11
+2026-12-03,Diagnostics,116,20.04
+2026-12-03,Emergency,117,20.14
+2026-12-04,Orthopedics,117,20.08
+2026-12-04,Surgery,116,19.97
+2026-12-05,Cardiology Services,116,20.17
+2026-12-05,Pediatrics,116,19.97
+2026-12-06,General Medicine,116,20.1
+2026-12-06,Neurology,116,19.9
+2026-12-07,Diagnostics,116,19.83
+2026-12-07,Emergency,116,20.03
+2026-12-08,Orthopedics,116,19.97
+2026-12-08,Surgery,116,20.03
+2026-12-09,Cardiology Services,116,19.96
+2026-12-09,Pediatrics,116,19.9
+2026-12-10,General Medicine,116,19.89
+2026-12-10,Neurology,116,19.83
+2026-12-11,Diagnostics,116,20.03
+2026-12-11,Emergency,116,19.82
+2026-12-12,Orthopedics,116,19.75
+2026-12-12,Surgery,116,19.96
+2026-12-13,Cardiology Services,116,19.89
+2026-12-13,Pediatrics,116,19.68
+2026-12-14,General Medicine,116,19.82
+2026-12-14,Neurology,116,19.88
+2026-12-15,Diagnostics,116,20.08
+2026-12-15,Emergency,116,19.75
+2026-12-16,Orthopedics,116,19.68
+2026-12-16,Surgery,116,20.01
+2026-12-17,Cardiology Services,116,19.94
+2026-12-17,Pediatrics,116,19.88
+2026-12-18,General Medicine,116,19.87
+2026-12-18,Neurology,116,20.08
+2026-12-19,Diagnostics,116,20.01
+2026-12-19,Emergency,116,19.8
+2026-12-20,Orthopedics,116,20.0
+2026-12-20,Surgery,116,19.94
+2026-12-21,Cardiology Services,116,19.87
+2026-12-21,Pediatrics,116,20.2
+2026-12-22,General Medicine,116,19.8
+2026-12-22,Neurology,116,20.13
+2026-12-23,Diagnostics,116,20.06
+2026-12-23,Emergency,116,20.0
+2026-12-24,Orthopedics,116,20.2
+2026-12-24,Surgery,116,19.99
+2026-12-25,Cardiology Services,116,19.92
+2026-12-25,Pediatrics,116,20.13
+2026-12-26,General Medicine,116,20.12
+2026-12-26,Neurology,116,20.06
+2026-12-27,Diagnostics,116,19.99
+2026-12-27,Emergency,116,20.32
+2026-12-28,Orthopedics,116,20.25
+2026-12-28,Surgery,116,19.92
+2026-12-30,Cardiology Services,30,19.77
+2026-12-30,Diagnostics,30,19.63
+2026-12-30,Emergency,30,19.63
+2026-12-30,General Medicine,31,18.9
+2026-12-30,Neurology,29,20.41
+2026-12-30,Orthopedics,31,20.1
+2026-12-30,Pediatrics,30,19.5
+2026-12-30,Rehabilitation,60,19.72
+2026-12-30,Surgery,29,19.14

@@ -1,0 +1,4 @@
+CarePoint | Mission C | MySQL information_schema
+18 tables | 227 columns | 15 foreign keys | 16 column links
+104 indexes including primary and unique keys
+Workbook reopened and row counts verified. Three documentation files written to docs/.

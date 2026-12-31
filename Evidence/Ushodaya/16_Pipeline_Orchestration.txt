@@ -1,0 +1,55 @@
+=================================================================
+CAREPOINT HEALTHCARE DATA ENGINEERING
+MISSION D - PIPELINE ORCHESTRATION
+=================================================================
+Pipeline ID: 602a99c64c6e450799ba25d2182cf86c
+Execution Mode: TEMPORARY TABLES
+=================================================================
+01. Configuration Validation       : PASS
+02. Source File Validation         : PASS
+03. Temporary Table Creation       : PASS
+-----------------------------------------------------------------
+04. FULL LOAD
+-----------------------------------------------------------------
+batch_001 FULL department read 2 {'inserted': 2, 'updated': 0, 'skipped': 0, 'rejected': 0}
+batch_001 FULL patient read 2 {'inserted': 2, 'updated': 0, 'skipped': 0, 'rejected': 0}
+Stage Status: PASS
+Departments: 2
+Patients: 2
+Watermarks: 2
+-----------------------------------------------------------------
+05. INCREMENTAL LOAD
+-----------------------------------------------------------------
+batch_002 INCREMENTAL department read 2 {'inserted': 1, 'updated': 1, 'skipped': 0, 'rejected': 0}
+batch_002 INCREMENTAL patient read 2 {'inserted': 1, 'updated': 1, 'skipped': 0, 'rejected': 0}
+Stage Status: PASS
+Departments: 3
+Patients: 3
+Watermarks: 2
+-----------------------------------------------------------------
+06. DUPLICATE REPLAY
+-----------------------------------------------------------------
+batch_002 INCREMENTAL department read 2 {'inserted': 0, 'updated': 0, 'skipped': 2, 'rejected': 0}
+batch_002 INCREMENTAL patient read 2 {'inserted': 0, 'updated': 0, 'skipped': 2, 'rejected': 0}
+Stage Status: PASS
+Departments: 3
+Patients: 3
+Watermarks: 2
+=================================================================
+FINAL PIPELINE VALIDATION SUMMARY
+=================================================================
+Full Load                  : PASS
+Incremental Load           : PASS
+Duplicate Replay           : PASS
+Idempotency                : PASS
+Watermark Protection       : PASS
+Run Control Validation     : PASS
+Patient Update             : PASS
+Department Update          : PASS
+Total Source Runs          : 6
+Final Patient Records      : 3
+Final Department Records   : 3
+Watermark Records          : 2
+=================================================================
+PIPELINE ORCHESTRATION COMPLETED SUCCESSFULLY
+=================================================================
